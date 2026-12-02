@@ -24,7 +24,8 @@
     const o = Object.assign({}, dflt, a);
     const idle = o.idle === undefined ? [{ t: 'float', a: 8, s: 1.6 }, { t: 'sway', a: 1.2, s: 1.1 }] : o.idle;
     const it = S.sp(o.img, { x: o.x, y: o.y, w: o.w, h: o.h, flip: o.flip }, { kind: o.kind || 'pop', at: o.at == null ? 0.3 : o.at, dur: o.dur || 0.7, idle, s: o.s || 1, rot: o.rot || 0, out: o.out });
-    S.cue(o.at == null ? 0.3 : o.at, o.sfx || 'boing', 0.8);
+    it.noShift = true; // the presenter / picture appears together with the heading, before the body text
+    S.cue(o.at == null ? 0.3 : o.at, o.sfx || 'boing', 0.8, null, true);
     return it;
   };
   ENGINE.actor = (S, a) => actor(S, a);
