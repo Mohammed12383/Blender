@@ -54,3 +54,37 @@ node lessons/tools/render.cjs u1l1 --shots 5,60,120     # لقطات سريعة 
 
 سرعة القراءة المعتمدة 2.3 كلمة/ثانية؛ كل نص يبقى على الشاشة بقدر وقت قراءته وتتلوّن كلماته تباعاً.
 لقطات المجسّمات المتحركة (`assets/seq/`) لا تُرفع إلى Git؛ تُعاد بتشغيل `render_assets.py`.
+
+## الأحياء – الصف العاشر (الفصل الأول)
+
+فيديوهات بنفس الأسلوب لكل دروس دليل الأحياء، مع *نص صوتي* لكل فيديو: كل نص على الشاشة له نسخة منطوقة، ومدة كل مشهد محسوبة على سرعة قراءة أداة تحويل النص إلى صوت (حوالي 1.95 كلمة/ثانية). المضيفة: *كُريّة* (خلية دم حمراء) و*الدكتورة*.
+
+| الفيديو | المحتوى | المدة | النص الصوتي |
+|---|---|---|---|
+| `videos/bio_intro.mp4` | مقدمة: كيف تستخدم الدليل | 4:14 | `narration/bio_intro.txt` |
+| `videos/bio_u1l1.mp4` | الوحدة 1 · الدرس 1-1: الجهاز الدوري | 7:14 | `narration/bio_u1l1.txt` |
+| `videos/bio_u1l2.mp4` | الوحدة 1 · الدرس 1-2: القلب | 11:55 | `narration/bio_u1l2.txt` |
+| `videos/bio_u1l3.mp4` | الوحدة 1 · الدرس 1-3: الأوعية الدموية | 5:10 | `narration/bio_u1l3.txt` |
+| `videos/bio_u1l4.mp4` | الوحدة 1 · الدرس 1-4: الدم | 6:40 | `narration/bio_u1l4.txt` |
+| `videos/bio_u1rev.mp4` | الوحدة 1 · مفاتيح الحل والفخاخ وأسئلة نهاية الوحدة | 13:09 | `narration/bio_u1rev.txt` |
+| `videos/bio_u2l1.mp4` | الوحدة 2 · الدرس 2-1: تبادل الغازات في الإنسان | 13:33 | `narration/bio_u2l1.txt` |
+| `videos/bio_u2l2.mp4` | الوحدة 2 · الدرس 2-2: تدخين التبغ | 5:04 | `narration/bio_u2l2.txt` |
+| `videos/bio_u2rev.mp4` | الوحدة 2 · مفاتيح الحل والفخاخ وأسئلة نهاية الوحدة | 10:59 | `narration/bio_u2rev.txt` |
+| `videos/bio_u3l1.mp4` | الوحدة 3 · الدرس 3-1: التكاثر اللاجنسي والجنسي | 6:33 | `narration/bio_u3l1.txt` |
+| `videos/bio_u3l2.mp4` | الوحدة 3 · الدرس 3-2: الأزهار | 9:07 | `narration/bio_u3l2.txt` |
+| `videos/bio_u3l3.mp4` | الوحدة 3 · الدرس 3-3: المقارنة والأنشطة | 6:16 | `narration/bio_u3l3.txt` |
+| `videos/bio_u3rev.mp4` | الوحدة 3 · مفاتيح الحل والفخاخ وأسئلة نهاية الوحدة | 8:28 | `narration/bio_u3rev.txt` |
+| `videos/bio_u4l1.mp4` | الوحدة 4 · الدرس 4-1: أعضاء الجهاز التناسلي | 7:55 | `narration/bio_u4l1.txt` |
+| `videos/bio_u4l2.mp4` | الوحدة 4 · الدرس 4-2: الإخصاب وتطور الجنين | 6:52 | `narration/bio_u4l2.txt` |
+| `videos/bio_u4l3.mp4` | الوحدة 4 · الدرس 4-3: دورة الطمث | 3:14 | `narration/bio_u4l3.txt` |
+| `videos/bio_u4l4.mp4` | الوحدة 4 · الدرس 4-4: فيروس HIV ومرض الإيدز | 4:17 | `narration/bio_u4l4.txt` |
+| `videos/bio_u4rev.mp4` | الوحدة 4 · مفاتيح الحل والفخاخ وأسئلة نهاية الوحدة | 9:37 | `narration/bio_u4rev.txt` |
+| `videos/bio_exam.mp4` | ليلة الاختبار | 9:38 | `narration/bio_exam.txt` |
+| `videos/bio_terms.mp4` | المصطلحات العلمية (كل الوحدات) | 9:46 | `narration/bio_terms.txt` |
+
+المجموع: 20 فيديو (حوالي 2 ساعة و39 دقيقة).
+
+طريقة تجهيز الصوت وإرساله في `narration/README.md`. بعد وصول ملفات الصوت:
+```bash
+.venv/bin/python lessons/tools/voice_sync.py bio_u1l1 path/to/bio_u1l1.mp3   # يطابق المشاهد مع الصوت ويعيد الإنتاج
+```
