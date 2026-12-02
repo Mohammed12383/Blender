@@ -1,5 +1,5 @@
 """python tools/make_phy_all.py [--index-only] -> videos/all_phy.mp4: a time-index card (all chapter times on frame 0) + all 12 physics videos, with chapters.
-Kept under GitHub's 100 MB file limit by re-encoding the joined video at 960x540 (see --full to keep 1280x720)."""
+Kept under GitHub's 100 MB file limit by a two-pass 960x540 re-encode (--full keeps the 1280x720 stream copy)."""
 import json, os, subprocess, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = f'{root}/videos'
@@ -39,10 +39,13 @@ for title, a, b in chap:
     meta += f'[CHAPTER]\nTIMEBASE=1/1000\nSTART={int(a * 1000)}\nEND={int(b * 1000)}\ntitle={title}\n'
 open(mt, 'w').write(meta)
 out = f'{V}/all_phy.mp4'
-if '--full' in sys.argv:
-    enc = ['-c', 'copy']
-else:  # smaller file: 960x540, ~70 kbps audio, slower preset
-    enc = ['-vf', 'scale=960:540:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', os.environ.get('ALL_CRF', '30'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '72k']
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', cl, '-i', mt, '-map', '0', '-map_metadata', '1', '-map_chapters', '1', *enc, '-movflags', '+faststart', out], check=True)
+src = ['-f', 'concat', '-safe', '0', '-i', cl, '-i', mt, '-map', '0', '-map_metadata', '1', '-map_chapters', '1']
+if '--full' in sys.argv:  # 1280x720 stream copy (~390 MB)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *src, '-c', 'copy', '-movflags', '+faststart', out], check=True)
+else:  # two-pass 960x540 at ~52 kbps video + 28 kbps mono audio -> ~93 MB, under GitHub's 100 MB limit
+    vb = os.environ.get('ALL_VBR', '52k'); log = f'{root}/out/phy_2pass'
+    venc = ['-vf', 'scale=960:540:flags=lanczos', '-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-b:v', vb, '-pix_fmt', 'yuv420p', '-passlogfile', log]
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', cl, *venc, '-pass', '1', '-an', '-f', 'mp4', '/dev/null'], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *src, *venc, '-pass', '2', '-c:a', 'aac', '-b:a', '28k', '-ac', '1', '-ar', '22050', '-movflags', '+faststart', out], check=True)
 print(out, hms(dur(out)), round(os.path.getsize(out) / 1e6), 'MB')
 for it in items: print(it['time'], it['tag'], it['name'])
