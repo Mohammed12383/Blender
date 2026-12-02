@@ -88,3 +88,31 @@ node lessons/tools/render.cjs u1l1 --shots 5,60,120     # لقطات سريعة 
 ```bash
 .venv/bin/python lessons/tools/voice_sync.py bio_u1l1 path/to/bio_u1l1.mp3   # يطابق المشاهد مع الصوت ويعيد الإنتاج
 ```
+
+## الفيزياء – الصف العاشر (الفصل الأول)
+
+فيديو لكل وحدة من الوحدات الإحدى عشرة: شرح الدروس بالترتيب، والمصطلحات، والقوانين، وأمثلة محلولة خطوة بخطوة، والأسئلة المتوقعة مع إجاباتها، ثم فيديو مراجعة لكل القوانين والوحدات والتحويلات. المضيف: *ذرّة* (ذرة بنواة وإلكترونات) و*البروفسور*. كل نص على الشاشة له نسخة منطوقة (الرموز والوحدات مكتوبة كما تُقرأ)، ومدة كل مشهد محسوبة على سرعة القراءة (حوالي 1.95 كلمة/ثانية).
+
+| الفيديو | المحتوى | المدة | النص الصوتي |
+|---|---|---|---|
+| `videos/phy_u1.mp4` | الوحدة 1 · الشحنة الكهربائية (الدروس 1-1 إلى 1-4) | 12:30 | `narration/phy_u1.txt` |
+| `videos/phy_u2.mp4` | الوحدة 2 · مخططات الدوائر الكهربائية (2-1 و2-2) | 17:52 | `narration/phy_u2.txt` |
+| `videos/phy_u3.mp4` | الوحدة 3 · مخاطر الكهرباء (3-1 و3-2) | 9:12 | `narration/phy_u3.txt` |
+| `videos/phy_u4.mp4` | الوحدة 4 · تأثيرات القوى (4-1 إلى 4-5) | 19:48 | `narration/phy_u4.txt` |
+| `videos/phy_u5.mp4` | الوحدة 5 · عزم القوة ومركز الكتلة (5-1 إلى 5-3) | 14:42 | `narration/phy_u5.txt` |
+| `videos/phy_u6.mp4` | الوحدة 6 · الشغل والقدرة (6-1 إلى 6-3) | 11:59 | `narration/phy_u6.txt` |
+| `videos/phy_u7.mp4` | الوحدة 7 · الضغط (7-1 و7-2) | 8:38 | `narration/phy_u7.txt` |
+| `videos/phy_u8.mp4` | الوحدة 8 · فيزياء النواة (8-1) | 9:21 | `narration/phy_u8.txt` |
+| `videos/phy_u9.mp4` | الوحدة 9 · النشاط الإشعاعي (9-1 إلى 9-3) | 16:05 | `narration/phy_u9.txt` |
+| `videos/phy_u10.mp4` | الوحدة 10 · الاضمحلال الإشعاعي وعمر النصف (10-1 إلى 10-3) | 12:35 | `narration/phy_u10.txt` |
+| `videos/phy_u11.mp4` | الوحدة 11 · احتياطات السلامة (11-1) | 6:05 | `narration/phy_u11.txt` |
+| `videos/phy_review.mp4` | مراجعة سريعة: كل القوانين والوحدات | 7:00 | `narration/phy_review.txt` |
+
+المجموع: 12 فيديو (حوالي 2 ساعة و25 دقيقة).
+
+الكتاب كاملًا في فيديو واحد مع فهرس زمني في أول لقطة: https://raw.githubusercontent.com/Mohammed12383/Blender/b9d7ebfa7b40edc35c2f619ccdcfda0440b0de43/lessons/videos/all_phy.mp4
+
+كل نصوص الفيزياء مجمّعة في `narration/ALL_phy_narration.txt`. بعد تسجيل الصوت:
+```bash
+.venv/bin/python lessons/tools/voice_sync.py phy_u1 path/to/phy_u1.mp3
+```
