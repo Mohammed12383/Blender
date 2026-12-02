@@ -410,11 +410,32 @@ def music(theme, total, seed=1):
     return out / (np.max(np.abs(out)) + 1e-6) * 0.5
 
 
-def mix(info, music_gain=0.34, sfx_gain=0.75):
+def read_wav_mono(path):
+    import wave
+    with wave.open(path, "rb") as w:
+        ch, sw, sr, nf = w.getnchannels(), w.getsampwidth(), w.getframerate(), w.getnframes()
+        x = np.frombuffer(w.readframes(nf), dtype="<i2").astype(np.float32) / 32768.0
+    if ch > 1:
+        x = x.reshape(-1, ch).mean(axis=1)
+    assert sr == SR, "voice must be 44.1 kHz"
+    return x
+
+
+def mix(info, music_gain=0.34, sfx_gain=0.75, voice=None):
     total = info["total"] + 0.5
     n = int(total * SR)
     L = np.zeros(n, dtype=np.float32); R = np.zeros(n, dtype=np.float32)
     m = music(info.get("theme", "space"), total, seed=zlib.crc32(str(info.get("id", "x")).encode()) % 1000) * music_gain
+    if voice is not None:
+        v = np.zeros(n, dtype=np.float32); v[: min(n, len(voice))] = voice[:n]
+        # duck the music under the narration (smoothed voice envelope)
+        env = np.sqrt(lp(v * v, 3.0, 1)).clip(0, None)
+        duck = 1.0 - 0.7 * np.clip(env / (np.percentile(env[env > 1e-4], 60) if (env > 1e-4).any() else 1.0), 0, 1)
+        m = m[:n] * duck[: len(m)] * 0.55
+        sfx_gain *= 0.6
+        vr = np.sqrt(np.mean(v[np.abs(v) > 1e-3] ** 2)) if (np.abs(v) > 1e-3).any() else 1.0
+        v = v * (0.16 / max(vr, 1e-4))
+        L += v; R += v
     L[: len(m)] += m; R[: len(m)] += m
     for c in info["cues"]:
         s = resample(get_sfx(c["n"]), c.get("r", 1.0)) * c.get("g", 1.0) * sfx_gain
@@ -442,5 +463,6 @@ def write_wav(path, st):
 if __name__ == "__main__":
     info = json.load(open(sys.argv[1]))
     info["id"] = sys.argv[3] if len(sys.argv) > 3 else info.get("id", "x")
-    write_wav(sys.argv[2], mix(info))
+    voice = read_wav_mono(sys.argv[4]) if len(sys.argv) > 4 else None
+    write_wav(sys.argv[2], mix(info, voice=voice))
     print("wrote", sys.argv[2])

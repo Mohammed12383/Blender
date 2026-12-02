@@ -282,6 +282,9 @@
   ENGINE.boot = async function (L) {
     LESSON = L;
     ENGINE.vo = !!L.vo; if (L.voWps) VO_WPS = L.voWps;
+    // recorded narration: per-scene speed factors so every scene lasts exactly as long as its voice paragraph
+    if (L.vo) { try { const r = await fetch('../content/' + L.id + '.voice.json', { cache: 'no-store' }); if (r.ok) L.voice = await r.json(); } catch (e) {} }
+    const VO_BASE = VO_WPS;
     await loadManifest();
     await document.fonts.ready;
     const loads = [];
@@ -298,6 +301,7 @@
     let t0 = 0;
     for (let i = 0; i < specs.length; i++) {
       const sp = specs[i];
+      VO_WPS = VO_BASE * (L.voice && L.voice.scale && L.voice.scale[i] ? L.voice.scale[i] : 1);
       const S = new Scene(sp, L);
       host.appendChild(S.root);
       const b = SCENES[sp.t];
@@ -319,6 +323,7 @@
       starts.push(t0);
       t0 += S.dur - (i < specs.length - 1 ? TR : 0);
     }
+    VO_WPS = VO_BASE;
     total = scenes.length ? scenes[scenes.length - 1].start + scenes[scenes.length - 1].dur : 0;
     // lesson-level overlays
     swipe = h('div', 'swipe'); swipe.style.display = 'none'; document.getElementById('fx').appendChild(swipe);

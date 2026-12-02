@@ -18,6 +18,9 @@ def export(lid, title=None):
         if not parts:
             continue
         sc = info['scenes'][i]
+        for p in parts:
+            if not p['s'].rstrip().endswith(('.', '،', '؟', '!', ':', '؛', '?')):
+                p['s'] = p['s'].rstrip() + '.'
         paras.append(' '.join(p['s'] for p in parts))
         timed.append(f'[{len(paras):03d}] {ts(parts[0]["t"])} → {ts(parts[-1]["t"] + parts[-1]["d"])}   (المشهد {i + 1}: {sc.get("title") or sc["type"]})\n' + '\n'.join(f'      {ts(p["t"])}  {p["s"]}' for p in parts))
         for p in parts:
