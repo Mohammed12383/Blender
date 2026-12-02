@@ -2,6 +2,7 @@
 (function () {
   const W = 1280, H = 720, FPS = 24, TR = 0.6;
   const WPS = 2.3; // words per second a student can comfortably read
+  let VO_WPS = 1.95; // narration mode: estimated text-to-speech words per second (Arabic)
   const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
   const E = {
     lin: (t) => t,
@@ -11,11 +12,39 @@
     spring: (t) => (t >= 1 ? 1 : 1 - Math.exp(-7 * t) * Math.cos(11 * t)),
     bounce: (t) => { const n = 7.5625, d = 2.75; if (t < 1 / d) return n * t * t; if (t < 2 / d) return n * (t -= 1.5 / d) * t + 0.75; if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + 0.9375; return n * (t -= 2.625 / d) * t + 0.984375; },
   };
-  const h = (tag, cls, html, st) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (st) Object.assign(e.style, st); return e; };
+  // {display|spoken}: show one thing, say another.  {x|} = silent, {|x} = spoken only
+  const VOX = /\{([^{}|]*)\|([^{}]*)\}/g;
+  const dispText = (s) => String(s).replace(VOX, '$1');
+  const VO_RULES = [
+    [/C6H12O6 \+ 6O2 → 6CO2 \+ 6H2O/g, 'جلوكوز زائد أكسجين، يعطي ثاني أكسيد الكربون وماءً وطاقة'],
+    [/HCO3[−-]?/g, 'البيكربونات'], [/\bCO2\b|CO₂/g, 'ثاني أكسيد الكربون'], [/\bO2\b/g, 'الأكسجين'], [/\bpH\s+الدم/g, 'الرقم الهيدروجيني للدم'], [/\bpH\b/g, 'الرقم الهيدروجيني'],
+    [/\bDNA\b/g, 'دي إن إيه'], [/\bHIV\b/g, 'إتش آي في'], [/\bAIDS\b/g, 'إيدز'], [/\bCOPD\b/g, 'سي أو بي دي'], [/\bSTIs\b/g, ''],
+    [/(\d)\s*µm/g, '$1 ميكرومتر'], [/µm/g, 'ميكرومتر'], [/(\d)\s*mm\b/g, '$1 مليمتر'], [/\bmm\b/g, 'مليمتر'], [/(\d)\s*cm\b/g, '$1 سنتيمتر'],
+    [/(\d)\s*mL\b/g, '$1 مليلتر'], [/\bmL\b/g, 'مليلتر'], [/(\d)\s*m²/g, '$1 متر مربع'], [/(\d)\s*L\b/g, '$1 لتر'], [/\(L\)/g, '(لتر)'], [/\bmm\/min\b/g, 'مليمتر في الدقيقة'],
+    [/\s*°C/g, ' درجة سيليزية'], [/−\s*(\d)/g, 'سالب $1'],
+    [/(\d+(?:\.\d+)?)\s*%/g, '$1 بالمئة'], [/(\d)\s*×(?!\s*\d)/g, '$1 مرة'], [/×\s*(\d+)/g, '$1 مرة'], [/÷/g, ' مقسومًا على '],
+    [/(\d+)\s*–\s*(\d+)/g, 'من $1 إلى $2'], [/(\d)\u200f?-(\d)/g, '$1، $2'],
+    [/\b2n\b/g, 'اثنين إن'], [/\(n\)/g, '(إن)'], [/\bn\b/g, 'إن'],
+    [/\s*[←→⟵⟶]\s*/g, '، ثم '], [/\s+\/\s+/g, ' أو '], [/=/g, ' يساوي '], [/\s\+\s/g, ' زائد '], [/[·•]/g, '، '], [/\s+—\s+/g, '، '], [/—/g, ''],
+    [/[«»"“”]/g, ''], [/…/g, ''], [/\(\s*\)/g, ''],
+  ];
+  const sayText = (s) => {
+    let t = String(s).replace(VOX, '$2').replace(/\[\[#[0-9a-fA-F]{3,6}\]\]/g, ' ').replace(/[*^]/g, '').replace(/\n/g, ' ');
+    for (const [re, to] of VO_RULES) t = t.replace(re, to);
+    return t.replace(/\s+([،.؛:؟!])/g, '$1').replace(/([،.])\s*\1+/g, '$1').replace(/\s+/g, ' ').trim();
+  };
+  const nWords = (s) => String(s).split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  const voDur = (say) => nWords(say) / VO_WPS + 0.35;
+  const h = (tag, cls, html, st) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = typeof html === 'string' && html.indexOf('|') >= 0 ? dispText(html) : html; if (st) Object.assign(e.style, st); return e; };
   let seedv = 7;
   const rnd = () => { seedv |= 0; seedv = (seedv + 0x6d2b79f5) | 0; let t = Math.imul(seedv ^ (seedv >>> 15), 1 | seedv); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
   const THEMES = {
+    blood: { g1: '#2b0614', g2: '#8e1330', g3: '#ff5a6e', acc: '#ffd23f', k1: '#b0123a', k2: '#1d5fd1', deco: 'cells' },
+    lungs: { g1: '#062a3d', g2: '#0e7490', g3: '#5eead4', acc: '#ffe27a', k1: '#0e7490', k2: '#d62828', deco: 'bubbles' },
+    plant: { g1: '#0f2e12', g2: '#2f7d32', g3: '#b5e655', acc: '#ffe066', k1: '#2e7d32', k2: '#c2185b', deco: 'pollen' },
+    human: { g1: '#1e0b3a', g2: '#6d28d9', g3: '#f472b6', acc: '#ffd23f', k1: '#7c3aed', k2: '#db2777', deco: 'cells' },
+    bioreview: { g1: '#0b1a4a', g2: '#3730a3', g3: '#22d3ee', acc: '#ffd23f', k1: '#4338ca', k2: '#d62828', deco: 'cells' },
     space: { g1: '#150d52', g2: '#4b2394', g3: '#c2397a', acc: '#ffd23f', k1: '#c2185b', k2: '#d62828', deco: 'stars' },
     lava: { g1: '#2a0a1e', g2: '#8c1c13', g3: '#ff7a18', acc: '#ffd23f', k1: '#c2410c', k2: '#b91c1c', deco: 'embers' },
     rock: { g1: '#2d1a10', g2: '#7a4a21', g3: '#d89b4a', acc: '#ffe08a', k1: '#9a3412', k2: '#b91c1c', deco: 'embers' },
@@ -30,7 +59,7 @@
 
   // ───────────── assets (3D renders from Blender) ─────────────
   const ASSET = { man: {}, bm: {}, base: '../assets/' };
-  async function loadManifest() { try { ASSET.man = await (await fetch(ASSET.base + 'manifest.json')).json(); } catch (e) { ASSET.man = {}; } }
+  async function loadManifest() { try { ASSET.man = await (await fetch(ASSET.base + 'manifest.json')).json(); } catch (e) { ASSET.man = {}; } try { ASSET.anc = await (await fetch(ASSET.base + 'anchors.json')).json(); } catch (e) { ASSET.anc = {}; } }
   const frameUrl = (m, i) => ASSET.base + m.d + '/' + String(i).padStart(3, '0') + '.' + (m.ext || 'png');
   async function loadLoop(name) {
     const m = ASSET.man[name];
@@ -85,15 +114,18 @@
   }
   class Txt {
     constructor(src, o = {}) {
-      this.el = h('div', 'txt' + (o.cls ? ' ' + o.cls : ''), rich(src));
+      this.el = h('div', 'txt' + (o.cls ? ' ' + o.cls : ''), rich(dispText(src)));
       this.spans = Array.from(this.el.querySelectorAll('.w'));
-      this.n = this.spans.length; this.cur = 0; this.at = 0; this.wps = o.wps || WPS;
-      this.dur = this.n / this.wps + (o.pad == null ? 0.45 : o.pad);
+      this.n = this.spans.length; this.cur = 0; this.at = 0;
+      const pad = o.pad == null ? 0.45 : o.pad;
+      this.say = o.say != null ? o.say : sayText(src);
+      if (ENGINE.vo) { this.wps = VO_WPS; this.dur = nWords(this.say) / VO_WPS + pad; this.kr = this.n / Math.max(0.3, this.dur - pad); }
+      else { this.wps = o.wps || WPS; this.dur = this.n / this.wps + pad; this.kr = this.wps; }
       if (o.noKaraoke) { this.spans.forEach((s) => s.classList.add('rd')); this.cur = this.n; this.fixed = true; }
     }
     update(lt) {
       if (this.fixed) return;
-      const c = lt < 0 ? 0 : Math.min(this.n, Math.floor(lt * this.wps) + 1);
+      const c = lt < 0 ? 0 : Math.min(this.n, Math.floor(lt * this.kr) + 1);
       if (c === this.cur) return;
       const a = Math.min(c, this.cur), b = Math.max(c, this.cur);
       for (let i = a; i < b; i++) this.spans[i].classList[i < c ? 'add' : 'remove']('rd');
@@ -148,26 +180,29 @@
     constructor(spec, L) {
       this.spec = spec; this.L = L; this.th = THEMES[spec.theme || L.theme] || THEMES.space;
       this.root = h('div', 'scene'); this.items = []; this.txts = []; this.cues = []; this.ups = []; this.sprites = []; this.loops = new Set();
-      this.cur = 0.2; this.dur = 4; this.fits = [];
+      this.cur = 0.2; this.dur = 4; this.fits = []; this.vo = []; this.shift = 0;
     }
     add(el, o = {}) { if (!el.parentNode) this.root.appendChild(el); const it = new Item(el, o); this.items.push(it); if (el._loop) { this.sprites.push(el); this.loops.add(el._loop.name); } return it; }
     sp(name, o = {}, io = {}) { const el = sprite(name, o); const it = this.add(el, Object.assign({ kind: 'pop' }, io)); return it; }
-    txt(src, o = {}) { const t = new Txt(src, o); if (o.at != null) t.at = o.at; this.txts.push(t); return t; }
-    cue(t, name, g = 1, r = null) { this.cues.push({ t, n: name, g, r: r == null ? 0.94 + rnd() * 0.12 : r }); }
+    txt(src, o = {}) { const t = new Txt(src, o); if (o.at != null) t.at = o.at; this.txts.push(t); if (ENGINE.vo && (o.speak || (!o.noKaraoke && o.speak !== false)) && nWords(t.say)) this.vo.push(t); return t; }
+    // narration that has no karaoke text of its own (table rows, chips, answers...). Returns its duration.
+    voAdd(at, text, ns = false) { if (!ENGINE.vo) return 0; const say = sayText(text); if (!nWords(say)) return 0; const v = { at, say, dur: voDur(say), ns }; this.vo.push(v); return v.dur; }
+    cue(t, name, g = 1, r = null, ns = false) { this.cues.push({ t, n: name, g, r: r == null ? 0.94 + rnd() * 0.12 : r, ns }); }
     hdr(kicker, title, at = 0.1) {
       if (!kicker && !title) return;
       const d = h('div', 'hdr');
       if (kicker) d.appendChild(h('div', 'kick', kicker));
       if (title) d.appendChild(h('div', 'ttl', title));
-      this.add(d, { at, kind: 'slide', dur: 0.5 });
-      this.cue(at, 'swish', 0.7);
+      const it = this.add(d, { at, kind: 'slide', dur: 0.5 }); it.noShift = true;
+      this.cue(at, 'swish', 0.7, null, true);
       return d;
     }
     update(lt) {
-      for (const it of this.items) it.update(lt);
-      for (const t of this.txts) t.update(lt - t.at);
+      const sh = this.shift;
+      for (const it of this.items) it.update(it.noShift ? lt : lt - sh);
+      for (const t of this.txts) t.update(lt - sh - t.at);
       for (const s of this.sprites) tickSprite(s, lt);
-      for (const u of this.ups) u(lt);
+      for (const u of this.ups) u(lt - sh);
     }
     // font-size search so that `el` content fits `maxH` at width already set on it
     fit(el, maxH, max = 40, min = 20) {
@@ -200,8 +235,10 @@
       else if (th.deco === 'bubbles') { st.borderRadius = '50%'; st.background = 'transparent'; st.border = '3px solid rgba(255,255,255,.5)'; }
       else if (th.deco === 'embers') { st.borderRadius = '50%'; st.background = '#ffd27a'; }
       else if (th.deco === 'dust') { st.borderRadius = '50%'; st.background = '#fff2c9'; }
+      else if (th.deco === 'cells') { const z = 18 + rnd() * 46; st.width = st.height = z + 'px'; st.borderRadius = '50%'; st.background = 'radial-gradient(circle at 50% 50%, rgba(255,255,255,.55) 0 18%, transparent 19% 58%, rgba(255,255,255,.7) 60% 72%, transparent 74%)'; st.opacity = 0.1 + rnd() * 0.2; }
+      else if (th.deco === 'pollen') { st.borderRadius = '50%'; st.background = rnd() < 0.5 ? '#ffe066' : '#ffffff'; st.width = st.height = (5 + rnd() * 14) + 'px'; }
       const d = h('div', 'deco', '', st); bg.appendChild(d);
-      BG.decos.push({ d, ax: 20 + rnd() * 50, ay: 25 + rnd() * 60, sp: 0.12 + rnd() * 0.5, ph: rnd() * 6.28, rot: (rnd() - 0.5) * 30, up: th.deco === 'embers' || th.deco === 'bubbles' });
+      BG.decos.push({ d, ax: 20 + rnd() * 50, ay: 25 + rnd() * 60, sp: 0.12 + rnd() * 0.5, ph: rnd() * 6.28, rot: (rnd() - 0.5) * 30, up: th.deco === 'embers' || th.deco === 'bubbles' || th.deco === 'pollen' });
     }
   }
   function updateBg(t) {
@@ -214,7 +251,7 @@
 
   // ───────────── engine ─────────────
   const SCENES = {};
-  const ENGINE = { ready: false, info: null, SCENES, THEMES, h, E, W, H, FPS, TR, WPS, rnd, clamp, Scene, Item, Txt, sprite, rich };
+  const ENGINE = { ready: false, info: null, vo: false, SCENES, THEMES, h, E, W, H, FPS, TR, WPS, rnd, clamp, Scene, Item, Txt, sprite, rich, dispText, sayText, nWords, voDur: (s) => voDur(sayText(s)) };
   window.ENGINE = ENGINE;
   let scenes = [], starts = [], total = 0, LESSON = null, swipe, hudBar, assetNames = new Set();
 
@@ -223,7 +260,10 @@
     for (const s of list) {
       if (s.t === 'table' && s.per && s.rows.length > s.per) {
         const pages = Math.ceil(s.rows.length / s.per);
-        for (let p = 0; p < pages; p++) out.push(Object.assign({}, s, { rows: s.rows.slice(p * s.per, (p + 1) * s.per), page: p + 1, pages, per: 0, note: p === pages - 1 ? s.note : null, intro: p === 0 ? s.intro : null, actor: p === 0 ? s.actor : s.actor2 }));
+        for (let p = 0; p < pages; p++) out.push(Object.assign({}, s, { rows: s.rows.slice(p * s.per, (p + 1) * s.per), voRows: s.voRows ? s.voRows.slice(p * s.per, (p + 1) * s.per) : null, page: p + 1, pages, per: 0, note: p === pages - 1 ? s.note : null, intro: p === 0 ? s.intro : null, actor: p === 0 ? s.actor : s.actor2, pre: p === 0 ? s.pre : false }));
+      } else if (s.t === 'qa' && s.items.length > (s.per || 3)) {
+        const per = s.per || 3, pages = Math.ceil(s.items.length / per);
+        for (let p = 0; p < pages; p++) out.push(Object.assign({}, s, { items: s.items.slice(p * per, (p + 1) * per), page: p + 1, pages, per, pre: p === 0 ? s.pre : false }));
       } else out.push(s);
     }
     return out;
@@ -233,8 +273,15 @@
   }
 
   ENGINE.aspect = (n) => { const m = ASSET.man[n]; return m && m.w ? m.w / m.h : 1; };
+  // stage position of a named anchor of an asset drawn into box {x,y,w,h} (object-fit: contain)
+  ENGINE.anchor = (img, key, b) => {
+    const a = (ASSET.anc[img] || {})[key]; if (!a) { console.warn('no anchor', img, key); return [b.x + b.w / 2, b.y + b.h / 2]; }
+    const ar = ENGINE.aspect(img); let dw = b.w, dh = b.h; if (b.w / b.h > ar) dw = b.h * ar; else dh = b.w / ar;
+    return [b.x + (b.w - dw) / 2 + a[0] * dw, b.y + (b.h - dh) / 2 + a[1] * dh];
+  };
   ENGINE.boot = async function (L) {
     LESSON = L;
+    ENGINE.vo = !!L.vo; if (L.voWps) VO_WPS = L.voWps;
     await loadManifest();
     await document.fonts.ready;
     const loads = [];
@@ -258,6 +305,14 @@
       b(sp, S);
       if (sp.mascot) ENGINE.mascot(S, sp.mascot);
       if (sp.actors) sp.actors.forEach((a) => ENGINE.actor(S, a));
+      if (ENGINE.vo) {
+        // read the heading first, then shift the scene body so its narration starts after it
+        const pre = sp.pre === false ? null : (typeof sp.pre === 'string' ? sp.pre : [sp.kicker, sp.title].filter((x) => typeof x === 'string' && x).join('. '));
+        if (pre && !['cover', 'story', 'toc'].includes(sp.t)) {
+          const d = S.voAdd(0.25, pre, true);
+          if (d) { S.shift = Math.max(0, 0.25 + d + 0.2 - 0.55); S.dur += S.shift; }
+        }
+      }
       S.root.style.display = 'none';
       S.start = t0; S.idx = i;
       scenes.push(S);
@@ -272,10 +327,11 @@
     const cues = [];
     scenes.forEach((S, i) => {
       if (i > 0) cues.push({ t: S.start, n: 'whoosh', g: 0.9, r: 1 });
-      S.cues.forEach((c) => cues.push({ t: +(S.start + c.t).toFixed(3), n: c.n, g: c.g, r: +c.r.toFixed(3) }));
+      S.cues.forEach((c) => cues.push({ t: +(S.start + c.t + (c.ns ? 0 : S.shift)).toFixed(3), n: c.n, g: c.g, r: +c.r.toFixed(3) }));
     });
     cues.sort((a, b) => a.t - b.t);
-    ENGINE.info = { total, fps: FPS, cues, theme: L.theme, music: L.music || null, scenes: scenes.map((s) => ({ start: s.start, dur: s.dur, type: s.spec.t })) };
+    const vo = scenes.map((S) => S.vo.map((v) => ({ t: +(S.start + v.at + (v.ns ? 0 : S.shift)).toFixed(2), d: +v.dur.toFixed(2), s: v.say })).sort((a, b) => a.t - b.t));
+    ENGINE.info = { total, fps: FPS, cues, theme: L.theme, music: L.music || null, voWps: VO_WPS, vo: ENGINE.vo ? vo : null, scenes: scenes.map((s) => ({ start: s.start, dur: s.dur, type: s.spec.t, title: s.spec.title || s.spec.kicker || s.spec.term || null })) };
     ENGINE.ready = true;
   };
 

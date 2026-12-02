@@ -30,6 +30,27 @@ class Ctx:
         if preview:
             self.w, self.h = self.w // 2, self.h // 2
         self.rendered = None
+        self.anchors = {}
+
+    def anchor(self, pts):
+        """Record named 3D points as normalised image coordinates (u from left, v from top) in assets/anchors.json."""
+        import bpy
+        from bpy_extras.object_utils import world_to_camera_view
+        sc = bpy.context.scene
+        bpy.context.view_layer.update()
+        for k, co in pts.items():
+            p = world_to_camera_view(sc, sc.camera, kit.V(co))
+            self.anchors[k] = [round(p.x, 4), round(1 - p.y, 4)]
+
+    def _anchors(self):
+        if not self.anchors:
+            return
+        path = os.path.join(ASSETS, "anchors.json")
+        with open(path + ".lock", "w") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            m = json.load(open(path)) if os.path.exists(path) else {}
+            m[self.name] = self.anchors
+            json.dump(m, open(path, "w"), indent=0, sort_keys=True)
 
     @property
     def n(self):
@@ -49,6 +70,7 @@ class Ctx:
         rel = f"png/{self.name}.{ext}"
         kit.render_to(os.path.join(ASSETS, rel))
         self._manifest({"t": "s", "f": rel, "w": self.w, "h": self.h})
+        self._anchors()
 
     def loop(self, update):
         n, fps = self.spec["loop"]
@@ -58,6 +80,7 @@ class Ctx:
             update(i, i / n)
             kit.render_to(os.path.join(ASSETS, d, f"{i:03d}.{ext}"))
         self._manifest({"t": "l", "d": d, "n": n, "fps": fps, "w": self.w, "h": self.h, "ext": ext})
+        self._anchors()
 
 
 def done(name, spec):

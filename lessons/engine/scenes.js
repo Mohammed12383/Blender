@@ -6,6 +6,15 @@
   // keep the text column clear of the actor sprite on its left
   const fitW = (sp, w) => { const a = sp.actor; if (!a || a.x == null) return w; const aw = a.w || (a.h ? a.h * ENGINE.aspect(a.img) : 300); return Math.max(420, Math.min(w, 1224 - (a.x + aw + 22))); };
   const wordsOf = (s) => String(s).replace(/[*^]/g, ' ').split(/\s+/).filter(Boolean).length;
+  // narration for one table row: "<row label>. <col>: <cell>. ..." (or plain joined cells)
+  const autoRow = (sp, r) => {
+    const blank = (c) => !c || /^\s*[—–-]?\s*$/.test(ENGINE.dispText(c).replace(/[*^]/g, ''));
+    if (sp.voMode === 'join') return r.filter((c) => !blank(c)).join('، ');
+    const parts = [r[0]];
+    for (let j = 1; j < r.length; j++) if (!blank(r[j])) parts.push((sp.voCols ? sp.voCols[j] : sp.cols[j]) + ': ' + r[j]);
+    return parts.join('. ');
+  };
+  ENGINE.autoRow = autoRow;
 
   // append the scene's items into a container instead of the scene root
   const addIn = (S, parent, el, o) => { const it = S.add(el, o); parent.appendChild(el); return it; };
@@ -36,7 +45,7 @@
     const side = m.side || 'l', hh = m.h || 250, x = side === 'l' ? 14 : W - 14 - hh * 0.85;
     const at = m.at == null ? 0.6 : m.at, y = H - hh - 8;
     const a = S.sp(m.img, { x, y, h: hh }, { kind: 'spring', at, dur: 0.7, idle: [{ t: 'bob', a: 6, s: 3.2 }] });
-    const talkDur = m.say ? wordsOf(m.say) / WPS + 0.5 : 0;
+    const talkDur = m.say ? (ENGINE.vo ? S.voAdd(at + 0.4, m.say) : wordsOf(m.say) / WPS + 0.5) : 0;
     if (m.img2 && m.say) {
       S.sp(m.img2, { x, y, h: hh }, { kind: 'none', at, idle: [], extra: (lt) => ({ op: lt > at + 0.4 && lt < at + 0.4 + talkDur ? (Math.floor(lt * 7) % 2) : 0, dy: -Math.abs(Math.sin((lt) * 3.2 + a.ph)) * 6 }), ph: a.ph });
     }
@@ -64,7 +73,9 @@
     if (sp.sub) { const k = h('div', 'chip', sp.sub, { position: 'absolute', right: '70px', top: (215 + Math.ceil(words.length * 0.5) * fs * 1.1 + 30) + 'px', fontSize: '34px' }); S.add(k, { kind: 'pop', at: 0.7 + words.length * 0.22 + 0.2, dur: 0.5 }); S.cue(0.7 + words.length * 0.22 + 0.2, 'pop', 0.9); }
     actor(S, sp.hero ? Object.assign({ x: 60, y: 80, h: 560, at: 0.25, kind: 'spring' }, sp.hero) : null);
     burst(S, 330, 340, 0.9 + words.length * 0.12);
-    S.cur = 0.7 + words.length * 0.22 + 2.6; finish(S, 0.6);
+    S.cur = 0.7 + words.length * 0.22 + 2.6;
+    if (ENGINE.vo) { const d = S.voAdd(0.6, sp.say || [sp.unit, sp.title, sp.sub].filter(Boolean).join('. ')); S.cur = Math.max(S.cur, 0.6 + d + 0.7); }
+    finish(S, 0.6);
   };
 
   // ───────────── idea / generic text card ─────────────
@@ -90,8 +101,10 @@
     S.add(term, { kind: 'spring', at: 0.3, dur: 0.7 }); S.cue(0.3, 'thud', 0.9);
     if (sp.en) { const en = h('div', '', sp.en, { position: 'absolute', right: '60px', top: '200px', fontSize: '30px', color: 'rgba(255,255,255,.85)', direction: 'ltr', fontFamily: 'Cairo' }); S.add(en, { kind: 'fade', at: 0.8 }); }
     const card = h('div', 'card', '', { right: '56px', top: (sp.en ? 250 : 215) + 'px', width: w + 'px', padding: '24px 34px' });
-    const t = S.txt(sp.text, { at: 1.1 }); card.appendChild(t.el);
-    let end = 1.1 + t.dur;
+    let t0 = 1.1;
+    if (ENGINE.vo) { const d = S.voAdd(0.3, sp.term + (sp.en ? '. ' + sp.en : '')); t0 = Math.max(1.1, 0.3 + d + 0.1); }
+    const t = S.txt(sp.text, { at: t0 }); card.appendChild(t.el);
+    let end = t0 + t.dur;
     if (sp.notes) { sp.notes.forEach((n) => { const tn = S.txt(n, { at: end + 0.2 }); tn.el.style.cssText = 'margin-top:12px;font-size:.82em;border-top:2px dashed rgba(0,0,0,.12);padding-top:10px'; card.appendChild(tn.el); end += tn.dur + 0.2; }); }
     S.add(card, { kind: 'pop', at: 0.9, dur: 0.6 }); S.cue(0.9, 'pop', 1);
     S.fit(card, 700 - parseInt(card.style.top) - 20, sp.fs || 36, 20);
@@ -174,8 +187,11 @@
       tbody.appendChild(tr);
       S.add(tr, { kind: 'none', at: t, dur: 0.01, extra: (lt) => { const p = clamp((lt - rowTimes[i]) / 0.4); return { op: p, dx: (1 - E.out(p)) * 90 }; } });
       rowTimes.push(t); S.cue(t, 'tick', 0.9, 0.9 + (i % 4) * 0.08);
-      t += nw / 2.1 + 0.7;
+      if (ENGINE.vo) { const say = sp.voRows && sp.voRows[i] != null ? sp.voRows[i] : autoRow(sp, r); const d = S.voAdd(t + 0.15, say); t += Math.max(1.0, d + 0.3); }
+      else t += nw / 2.1 + 0.7;
     });
+    const rowEnd = t;
+    if (ENGINE.vo && sp.rows.length > 1) { const trs = Array.from(tbody.children); S.ups.push((lt) => trs.forEach((tr, i) => tr.classList.toggle('hl', lt >= rowTimes[i] && lt < (i < trs.length - 1 ? rowTimes[i + 1] : rowEnd)))); }
     // fix: items created with 'none' kind use at; recreate their start from rowTimes
     S.items.filter((it) => it.el.tagName === 'TR').forEach((it, i) => { it.at = rowTimes[i]; });
     let nt = null, tn = null;
@@ -234,8 +250,9 @@
       card.appendChild(big); card.appendChild(lab.el);
       if (it.note) { const nt = h('div', '', it.note, { fontSize: '21px', color: 'rgba(29,26,58,.7)', lineHeight: 1.35 }); card.appendChild(nt); }
       const at = t; S.add(card, { kind: 'spring', at, dur: 0.7 }); S.cue(at, 'pop', 1, 0.85 + i * 0.06);
-      if (isNum) S.ups.push((lt) => { const p = clamp((lt - at - 0.2) / 1.0); const v = num * E.out(p); nspan.textContent = Number.isInteger(num) ? String(Math.round(v)) : v.toFixed(1); });
-      t += (it.hold || 1.1) + wordsOf(it.l + ' ' + (it.note || '')) / 2.6;
+      if (isNum) S.ups.push((lt) => { const p = clamp((lt - at - 0.2) / 1.0); const v = num * E.out(p); const dec = (nstr.split('.')[1] || '').length; nspan.textContent = dec ? v.toFixed(dec) : String(Math.round(v)); });
+      const step = (it.hold || 1.1) + wordsOf(it.l + ' ' + (it.note || '')) / 2.6;
+      if (ENGINE.vo) { const d = S.voAdd(at + 0.15, it.say || [it.pre, it.n, it.suf].filter(Boolean).join(' ') + '. ' + it.l + (it.note ? '. ' + it.note : '')); t += Math.max(step, d + 0.35); } else t += step;
     });
     S.cur = t; finish(S);
   };
@@ -268,9 +285,10 @@
     sp.chips.forEach((c, i) => {
       const e = h('div', 'chip', c, { fontSize: fs + 'px', background: cols[i % cols.length] });
       addIn(S, box, e, { kind: 'spring', at: t, dur: 0.55 }); S.cue(t, 'ding', 0.8, 0.8 + (i % 8) * 0.09);
+      if (ENGINE.vo) { const d = S.voAdd(t, c); t += Math.max(0.5, d + 0.05); } else
       t += 0.5 + (wordsOf(c) > 2 ? 0.2 : 0);
     });
-    actor(S, sp.actor || { img: 'terra_cheer_grin', x: 30, y: 250, h: 430, at: 0.5, kind: 'spring' });
+    actor(S, sp.actor || { img: ENGINE.mascotImg || 'terra_cheer_grin', x: 30, y: 250, h: 430, at: 0.5, kind: 'spring' });
     burst(S, 150, 340, t + 0.1, 34);
     S.cur = t + 2.2; finish(S, 1.0);
   };
@@ -282,7 +300,8 @@
     const it = S.sp(sp.img, { x: b.x, y: b.y, w: b.w, h: b.h }, { kind: 'zoom', at: 0.3, dur: 0.8, idle: sp.idle === undefined ? [{ t: 'float', a: 5, s: 1.3 }] : sp.idle });
     S.cue(0.3, 'whoosh', 0.7);
     let t = 0.9;
-    sp.labels.forEach((l, i) => {
+    sp.labels.forEach((l0, i) => {
+      const l = typeof l0.to === 'string' ? Object.assign({}, l0, { to: ENGINE.anchor(sp.img, l0.to, b) }) : l0;
       const cw = l.w || 330;
       const card = h('div', 'card', '', { width: cw + 'px', padding: '10px 18px', fontSize: (l.fs || 26) + 'px', textAlign: 'center' });
       card.style.left = l.x + 'px'; card.style.top = l.y + 'px';
@@ -313,9 +332,10 @@
       card.appendChild(h('div', 'tag y', nd.when, { fontSize: (nd.wfs || 28) + 'px' }));
       if (nd.img) { const el = ENGINE.sprite(nd.img, { w: cw - 36, h: nd.ih || 210 }); el.style.position = 'relative'; el.style.left = '0'; el.style.top = '0'; el.classList.add('flat'); card.appendChild(el); if (el._loop) { S.sprites.push(el); S.loops.add(el._loop.name); } }
       card.appendChild(h('div', 'big', nd.title, { fontSize: '40px', color: 'var(--k1)', lineHeight: 1.1 }));
-      const tx = S.txt(nd.text, { at: t + 0.4 }); tx.el.style.fontSize = (nd.fs || 26) + 'px'; card.appendChild(tx.el);
+      const dH = ENGINE.vo ? S.voAdd(t + 0.3, nd.when + '. ' + nd.title) : 0;
+      const tx = S.txt(nd.text, { at: t + 0.4 + dH }); tx.el.style.fontSize = (nd.fs || 26) + 'px'; card.appendChild(tx.el);
       S.add(card, { kind: 'pop', at: t, dur: 0.6 }); S.cue(t, 'pop', 1, 0.85 + i * 0.1);
-      ts.push(t); t += tx.dur + 0.6;
+      ts.push(t); t += dH + tx.dur + 0.6;
     });
     S.ups.push((lt) => { let k = 0; for (let i = 0; i < n; i++) if (lt >= ts[i]) k = i + 1; const p = k ? clamp((lt - ts[k - 1]) / 0.5) : 0; bar.style.width = Math.max(0, ((k - 1 + E.out(p)) * (cw + gap) + cw)) + 'px'; });
     S.cur = t; finish(S);
@@ -327,11 +347,13 @@
     const gap = 26, cw = (1168 - gap) / 2; let t = 0.5;
     [sp.a, sp.b].forEach((side, si) => {
       const card = h('div', 'card', '', { right: (56 + si * (cw + gap)) + 'px', top: topY(sp) + 'px', width: cw + 'px', padding: '16px 24px', display: 'flex', flexDirection: 'column', gap: '10px' });
-      card.appendChild(h('div', 'big', side.title, { fontSize: '44px', color: si ? 'var(--k2)' : 'var(--k1)', textAlign: 'center', borderBottom: '4px dashed rgba(0,0,0,.12)', paddingBottom: '6px' }));
+      if (side.img) { const el = ENGINE.sprite(side.img, { h: side.ih || 170 }); el.style.position = 'relative'; el.style.left = '0'; el.style.top = '0'; el.style.margin = '0 auto'; card.appendChild(el); if (el._loop) { S.sprites.push(el); S.loops.add(el._loop.name); } }
+      card.appendChild(h('div', 'big', side.title, { fontSize: (sp.tfs || 44) + 'px', color: si ? 'var(--k2)' : 'var(--k1)', textAlign: 'center', borderBottom: '4px dashed rgba(0,0,0,.12)', paddingBottom: '6px' }));
       const startT = t; S.add(card, { kind: 'pop', at: t, dur: 0.55 }); S.cue(t, 'pop', 1);
       let tt = t + 0.6;
+      if (ENGINE.vo) tt += S.voAdd(tt, side.say || side.title);
       side.items.forEach((x) => { const tx = S.txt(x, { at: tt }); const row = h('div', 'row', '', { gap: '10px', alignItems: 'flex-start' }); row.appendChild(h('span', '', '', { width: '14px', height: '14px', marginTop: '14px', borderRadius: '50%', background: si ? 'var(--k2)' : 'var(--k1)', flex: 'none' })); row.appendChild(tx.el); card.appendChild(row); S.cue(tt, 'tick', 0.8); tt += tx.dur + 0.15; });
-      S.fit(card, 720 - topY(sp) - 36, sp.fs || 32, 19);
+      S.fit(card, 720 - topY(sp) - 36, sp.fs || 32, 17);
       t = tt + 0.3;
     });
     S.cur = t; finish(S);
@@ -375,14 +397,14 @@
       const card = h('div', 'card', '', { left: (info.cx - bw / 2) + 'px', top: by + 'px', width: bw + 'px', height: bh + 'px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '4px 10px', background: bi ? '#ffd7d7' : '#d7f5e6' });
       card.appendChild(h('div', 'big', b.title, { fontSize: '36px', color: bi ? 'var(--k2)' : 'var(--k1)', lineHeight: 1.05 }));
       if (b.sub) { const ts = S.txt(b.sub, { noKaraoke: true }); ts.el.style.cssText = 'font-size:21px;line-height:1.2'; card.appendChild(ts.el); }
-      S.add(card, { kind: 'pop', at: t, dur: 0.55 }); S.cue(t, 'pop', 1, 0.9); t += 0.6;
+      S.add(card, { kind: 'pop', at: t, dur: 0.55 }); S.cue(t, 'pop', 1, 0.9); t += ENGINE.vo ? Math.max(0.6, S.voAdd(t, b.title + (b.sub ? '. ' + b.sub : '')) + 0.05) : 0.6;
       const lxs = info.idx.map((i) => cxOf(i));
       ln(Math.min(...lxs), busY2, Math.max(...lxs) - Math.min(...lxs) + 3, 3, t); ln(info.cx - 1.5, by + bh, 3, busY2 - by - bh, t);
       info.idx.forEach((i) => {
         const L = leaves[i].l; ln(cxOf(i) - 1.5, busY2, 3, ly - busY2, t);
         const c = h('div', 'card', '', { left: (cxOf(i) - lw / 2) + 'px', top: ly + 'px', width: lw + 'px', padding: '12px 14px', textAlign: 'center' });
         c.appendChild(h('div', 'big', L.title, { fontSize: '31px', color: bi ? 'var(--k2)' : 'var(--k1)', lineHeight: 1.1, marginBottom: '4px' }));
-        let tt = t + 0.4;
+        let tt = t + 0.4 + (ENGINE.vo ? S.voAdd(t + 0.3, L.title) : 0);
         (L.lines || []).forEach((x) => { const tx = S.txt(x, { at: tt }); tx.el.style.cssText = 'font-size:' + (sp.fs || 21) + 'px;line-height:1.38;border-top:2px dashed rgba(0,0,0,.1);padding-top:4px;margin-top:4px'; c.appendChild(tx.el); tt += tx.dur; });
         S.add(c, { kind: 'pop', at: t, dur: 0.55 }); S.cue(t, 'pop', 0.9, 1.05);
         t = tt + 0.25;
@@ -408,7 +430,7 @@
       const el = ENGINE.sprite(n.img, { w: size, h: size }); el.style.left = '0'; el.style.top = '0'; box.appendChild(el); if (el._loop) { S.sprites.push(el); S.loops.add(el._loop.name); }
       const lab = h('div', 'chip', n.title, { position: 'absolute', left: (n.x - 130) + 'px', top: (n.y + size / 2 - 22) + 'px', width: '260px', textAlign: 'center', fontSize: (n.fs || 27) + 'px', padding: '6px 10px 10px' });
       S.add(box, { kind: 'spring', at: t, dur: 0.6, idle: [{ t: 'float', a: 4, s: 1.4 }] }); S.add(lab, { kind: 'pop', at: t + 0.1, dur: 0.5 }); S.cue(t, 'pop', 1, 0.9 + i * 0.05);
-      nt[n.id] = n; t += 0.55;
+      nt[n.id] = n; t += ENGINE.vo ? Math.max(0.55, S.voAdd(t, n.say || n.title) + 0.05) : 0.55;
     });
     t += 0.2;
     sp.arrows.forEach((a, i) => {
@@ -449,7 +471,9 @@
       card.appendChild(ring);
       const ans = h('div', '', '', { background: 'var(--acc2)', color: '#05301c', borderRadius: '24px', padding: '12px 28px', fontSize: '48px', fontFamily: 'Lalezar', boxShadow: '0 6px 0 rgba(0,0,0,.2)' });
       const ta = new ENGINE.Txt(it.a, { noKaraoke: true }); ans.appendChild(ta.el); card.appendChild(ans);
-      const tRead = t + 0.4 + tq.dur, tReveal = tRead + think, tEnd = tReveal + (it.hold || 2.0);
+      const tRead = t + 0.4 + tq.dur, tReveal = tRead + think;
+      const dA = ENGINE.vo ? S.voAdd(tReveal + 0.1, it.say || it.a) : 0;
+      const tEnd = tReveal + Math.max(it.hold || 2.0, dA + 0.7);
       S.add(card, { kind: 'pop', at: t, dur: 0.5, out: { at: tEnd, dur: 0.35 } }); S.cue(t, 'whoosh', 0.5);
       S.add(ans, { kind: 'spring', at: tReveal, dur: 0.6 }); S.cue(tReveal, 'tada', 0.8); S.cue(tReveal - 0.05, 'ding', 0.8);
       for (let k = 0; k < think; k++) S.cue(tRead + k, 'tick', 0.9, 1.1 - k * 0.1);
@@ -513,7 +537,8 @@
         const ci = new ENGINE.Item(cap, { kind: 'up', at: t + 0.4, dur: 0.5 }); S.items.push(ci); S.cue(t + 0.4, 'swish', 0.5); capDur = 0.7 + tx.dur;
       }
       if (b.say) {
-        [].concat(b.say).forEach((s, si) => {
+        [].concat(b.say).forEach((s0, si) => {
+          const s = ENGINE.vo ? Object.assign({}, s0, { at: null }) : s0;
           const bub = h('div', 'bubble' + (s.r ? ' r' : ''), '', { fontSize: (s.fs || 28) + 'px', width: (s.w || 380) + 'px', left: s.x + 'px', top: s.y + 'px' });
           const tx = S.txt(s.t, { at: t + (s.at == null ? capDur : s.at) + 0.2 }); bub.appendChild(tx.el); g.appendChild(bub);
           const bi2 = new ENGINE.Item(bub, { kind: 'pop', at: t + (s.at == null ? capDur : s.at), dur: 0.4 }); S.items.push(bi2); S.cue(t + (s.at == null ? capDur : s.at), 'blip', 0.7);

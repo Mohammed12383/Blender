@@ -274,6 +274,30 @@ def sfx_clash():
     return norm(y, 0.6)
 
 
+
+
+def sfx_heartbeat():
+    out = np.zeros(int(0.75 * SR))
+    for dt, f, g in ((0.0, 55, 1.0), (0.22, 48, 0.8)):
+        d = 0.18; t = t_(d)
+        thump = np.sin(2 * np.pi * (f + 40 * np.exp(-t * 30)) * t) * np.exp(-t * 18) * g
+        addat(out, lp(thump + 0.15 * noise(d) * np.exp(-t * 40), 400), dt * SR)
+    return norm(out, 0.9)
+
+
+def sfx_breath(d=1.4):
+    n = noise(d); t = t_(d)
+    e = np.sin(np.pi * t / d) ** 1.5
+    return norm(bp(n, 300, 2500) * e, 0.5)
+
+
+def sfx_buzz(d=0.8):
+    t = t_(d)
+    f = 220 + 25 * np.sin(2 * np.pi * 9 * t)
+    y = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5
+    return norm(lp(y, 2200) * np.minimum(t / 0.05, 1) * np.minimum((d - t) / 0.1, 1), 0.45)
+
+
 SFX = {k[4:]: v for k, v in list(globals().items()) if k.startswith("sfx_")}
 _cache = {}
 
@@ -307,6 +331,11 @@ THEME_MUSIC = {
     "sky": dict(root=62, scale="major", bpm=100, chords=[(0, 4, 7), (5, 9, 12), (7, 11, 14), (0, 4, 7)], drums=0.7, lead="pluck"),
     "islam": dict(root=62, scale="hijaz", bpm=88, chords=[(0, 4, 7), (1, 5, 8), (0, 4, 7), (-2, 2, 5)], drums=1.0, lead="oud"),
     "night": dict(root=57, scale="hijaz", bpm=80, chords=[(0, 3, 7), (1, 5, 8), (0, 3, 7), (-2, 2, 5)], drums=0.8, lead="oud"),
+    "blood": dict(root=57, scale="minorpent", bpm=96, chords=[(0, 3, 7), (-4, 0, 3), (-2, 2, 5), (3, 7, 10)], drums=0.8, lead="pluck"),
+    "lungs": dict(root=62, scale="lydian", bpm=88, chords=[(0, 4, 7), (2, 6, 9), (-1, 2, 7), (-3, 0, 4)], drums=0.45, lead="bell"),
+    "plant": dict(root=64, scale="pent", bpm=104, chords=[(0, 4, 7), (5, 9, 12), (-3, 0, 4), (7, 11, 14)], drums=0.6, lead="pluck"),
+    "human": dict(root=60, scale="major", bpm=92, chords=[(0, 4, 7), (-3, 0, 4), (5, 9, 12), (7, 11, 14)], drums=0.5, lead="bell"),
+    "bioreview": dict(root=60, scale="major", bpm=106, chords=[(0, 4, 7), (-3, 0, 4), (-5, -1, 2), (-7, -3, 0)], drums=0.8, lead="pluck"),
     "review": dict(root=60, scale="major", bpm=104, chords=[(0, 4, 7), (-3, 0, 4), (-5, -1, 2), (-7, -3, 0)], drums=0.8, lead="pluck"),
 }
 
