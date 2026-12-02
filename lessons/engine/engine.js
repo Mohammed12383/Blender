@@ -15,14 +15,23 @@
   // {display|spoken}: show one thing, say another.  {x|} = silent, {|x} = spoken only
   const VOX = /\{([^{}|]*)\|([^{}]*)\}/g;
   const dispText = (s) => String(s).replace(VOX, '$1');
+  const UNIT = (re, to) => [new RegExp('(\\d)\\s*' + re + '(?![\\w²³/])', 'g'), '$1 ' + to];
   const VO_RULES = [
+    // physics: numbers with units (most specific first)
+    UNIT('m/s²', 'متر لكل ثانية تربيع'), UNIT('km/h', 'كيلومتر في الساعة'), UNIT('kg/m³', 'كيلوجرام لكل متر مكعب'), UNIT('N/kg', 'نيوتن لكل كيلوجرام'), UNIT('N/m²', 'نيوتن لكل متر مربع'),
+    UNIT('N/cm²', 'نيوتن لكل سنتيمتر مربع'), UNIT('N/cm', 'نيوتن لكل سنتيمتر'), UNIT('N/m', 'نيوتن لكل متر'), UNIT('N m', 'نيوتن متر'), UNIT('N cm', 'نيوتن سنتيمتر'), UNIT('J/s', 'جول لكل ثانية'),
+    UNIT('cm²', 'سنتيمتر مربع'), UNIT('m²', 'متر مربع'), UNIT('m³', 'متر مكعب'), UNIT('kΩ', 'كيلو أوم'), UNIT('MΩ', 'ميجا أوم'), UNIT('Ω', 'أوم'), UNIT('MPa', 'ميجا باسكال'), UNIT('Pa', 'باسكال'),
+    UNIT('kW', 'كيلوواط'), UNIT('MW', 'ميجاواط'), UNIT('W', 'واط'), UNIT('kJ', 'كيلوجول'), UNIT('MJ', 'ميجاجول'), UNIT('J', 'جول'), UNIT('kN', 'كيلونيوتن'), UNIT('N', 'نيوتن'),
+    UNIT('kg', 'كيلوجرام'), UNIT('km', 'كيلومتر'), UNIT('Bq', 'بيكريل'), UNIT('A', 'أمبير'), UNIT('V', 'فولت'), UNIT('C', 'كولوم'), UNIT('g', 'جي'), UNIT('s', 'ثانية'),
+    [/\[\[sup:([^\]]+)\]\]/g, (m, x) => ' أس ' + x.replace(/[−-]/, 'سالب ')], [/\[\[sub:([^\]]+)\]\]/g, '$1'], [/\[\[nuc:([^:\]]+):([^:\]]+):([^\]]+)\]\]/g, '$3 $1'],
+    [/(\d)\s+×\s+(?=\d)/g, '$1 ضرب '], [/(\d)\s+[−-]\s+(?=\d)/g, '$1 ناقص '], [/≈/g, ' يساوي تقريبًا '], [/Δ/g, 'التغير في '], [/Σ/g, 'مجموع '], [/✔/g, ''], [/\$/g, ''],
     [/C6H12O6 \+ 6O2 → 6CO2 \+ 6H2O/g, 'جلوكوز زائد أكسجين، يعطي ثاني أكسيد الكربون وماءً وطاقة'],
     [/HCO3[−-]?/g, 'البيكربونات'], [/\bCO2\b|CO₂/g, 'ثاني أكسيد الكربون'], [/\bO2\b/g, 'الأكسجين'], [/\bpH\s+الدم/g, 'الرقم الهيدروجيني للدم'], [/\bpH\b/g, 'الرقم الهيدروجيني'],
     [/\bDNA\b/g, 'دي إن إيه'], [/\bHIV\b/g, 'إتش آي في'], [/\bAIDS\b/g, 'إيدز'], [/\bCOPD\b/g, 'سي أو بي دي'], [/\bSTIs\b/g, ''],
-    [/(\d)\s*µm/g, '$1 ميكرومتر'], [/µm/g, 'ميكرومتر'], [/(\d)\s*mm\b/g, '$1 مليمتر'], [/\bmm\b/g, 'مليمتر'], [/(\d)\s*cm\b/g, '$1 سنتيمتر'],
+    [/(\d)\s*µm/g, '$1 ميكرومتر'], [/µm/g, 'ميكرومتر'], [/(\d)\s*mm\b/g, '$1 مليمتر'], [/(\d)\s*m\b/g, '$1 متر'], [/Ω/g, ' أوم'], [/\bmm\b/g, 'مليمتر'], [/(\d)\s*cm\b/g, '$1 سنتيمتر'],
     [/(\d)\s*mL\b/g, '$1 مليلتر'], [/\bmL\b/g, 'مليلتر'], [/(\d)\s*m²/g, '$1 متر مربع'], [/(\d)\s*L\b/g, '$1 لتر'], [/\(L\)/g, '(لتر)'], [/\bmm\/min\b/g, 'مليمتر في الدقيقة'],
-    [/\s*°C/g, ' درجة سيليزية'], [/−\s*(\d)/g, 'سالب $1'],
-    [/(\d+(?:\.\d+)?)\s*%/g, '$1 بالمئة'], [/(\d)\s*×(?!\s*\d)/g, '$1 مرة'], [/×\s*(\d+)/g, '$1 مرة'], [/÷/g, ' مقسومًا على '],
+    [/\s*°C/g, ' درجة سيليزية'], [/(\d)\s*°/g, '$1 درجة'], [/−\s*(\d)/g, 'سالب $1'],
+    [/(\d+(?:\.\d+)?)\s*%/g, '$1 بالمئة'], [/(\d)\s*×(?!\s*\d)/g, '$1 مرة'], [/×\s*(\d+)/g, '$1 مرة'], [/\s*×\s*/g, ' ضرب '], [/≠/g, ' لا يساوي '], [/÷/g, ' مقسومًا على '],
     [/(\d+)\s*–\s*(\d+)/g, 'من $1 إلى $2'], [/(\d)\u200f?-(\d)/g, '$1، $2'],
     [/\b2n\b/g, 'اثنين إن'], [/\(n\)/g, '(إن)'], [/\bn\b/g, 'إن'],
     [/\s*[←→⟵⟶]\s*/g, '، ثم '], [/\s+\/\s+/g, ' أو '], [/=/g, ' يساوي '], [/\s\+\s/g, ' زائد '], [/[·•]/g, '، '], [/\s+—\s+/g, '، '], [/—/g, ''],
@@ -45,6 +54,14 @@
     plant: { g1: '#0f2e12', g2: '#2f7d32', g3: '#b5e655', acc: '#ffe066', k1: '#2e7d32', k2: '#c2185b', deco: 'pollen' },
     human: { g1: '#1e0b3a', g2: '#6d28d9', g3: '#f472b6', acc: '#ffd23f', k1: '#7c3aed', k2: '#db2777', deco: 'cells' },
     bioreview: { g1: '#0b1a4a', g2: '#3730a3', g3: '#22d3ee', acc: '#ffd23f', k1: '#4338ca', k2: '#d62828', deco: 'cells' },
+    electric: { g1: '#0a1033', g2: '#1e3a8a', g3: '#38bdf8', acc: '#ffd23f', k1: '#2563eb', k2: '#e11d48', deco: 'sparks' },
+    circuit: { g1: '#052e2b', g2: '#0f766e', g3: '#34d399', acc: '#ffd23f', k1: '#0f766e', k2: '#e11d48', deco: 'sparks' },
+    danger: { g1: '#2a0a0a', g2: '#9a3412', g3: '#fbbf24', acc: '#fff3b0', k1: '#c2410c', k2: '#b91c1c', deco: 'sparks' },
+    force: { g1: '#0c1a3d', g2: '#4338ca', g3: '#f472b6', acc: '#ffd23f', k1: '#4f46e5', k2: '#e11d48', deco: 'stars' },
+    energy: { g1: '#1c1302', g2: '#b45309', g3: '#facc15', acc: '#fff3b0', k1: '#c2410c', k2: '#1d4ed8', deco: 'embers' },
+    pressure: { g1: '#031b33', g2: '#0369a1', g3: '#7dd3fc', acc: '#ffe27a', k1: '#0369a1', k2: '#e11d48', deco: 'bubbles' },
+    nuclear: { g1: '#04140c', g2: '#166534', g3: '#a3e635', acc: '#fde047', k1: '#15803d', k2: '#dc2626', deco: 'atoms' },
+    phyreview: { g1: '#120a3a', g2: '#4c1d95', g3: '#22d3ee', acc: '#ffd23f', k1: '#6d28d9', k2: '#e11d48', deco: 'atoms' },
     space: { g1: '#150d52', g2: '#4b2394', g3: '#c2397a', acc: '#ffd23f', k1: '#c2185b', k2: '#d62828', deco: 'stars' },
     lava: { g1: '#2a0a1e', g2: '#8c1c13', g3: '#ff7a18', acc: '#ffd23f', k1: '#c2410c', k2: '#b91c1c', deco: 'embers' },
     rock: { g1: '#2d1a10', g2: '#7a4a21', g3: '#d89b4a', acc: '#ffe08a', k1: '#9a3412', k2: '#b91c1c', deco: 'embers' },
@@ -99,16 +116,20 @@
   // ───────────── rich text (karaoke reading guide) ─────────────
   function rich(src) {
     let out = '', key = 0, red = 0;
-    const toks = String(src).split(/(\*|\^|\n)/);
-    let firstInSeg = true;
+    const toks = String(src).split(/(\*|\^|\n|\$)/);
+    let firstInSeg = true, math = 0;
+    const mk = (w) => w.replace(/\[\[sup:([^\]]+)\]\]/g, '<sup>$1</sup>').replace(/\[\[sub:([^\]]+)\]\]/g, '<sub>$1</sub>')
+      .replace(/\[\[nuc:([^:\]]+):([^:\]]+):([^\]]+)\]\]/g, '<span class="nucw"><span class="nuc"><i>$1</i><i>$2</i></span>$3</span>');
     for (const t of toks) {
+      if (t === '$') { out += math ? '</span>' : '<span class="math">'; math ^= 1; continue; }
       if (t === '*') { out += key ? '</b>' : '<b class="k">'; key ^= 1; continue; }
       if (t === '^') { out += red ? '</b>' : '<b class="r">'; red ^= 1; continue; }
       if (t === '\n') { out += '<br>'; continue; }
       const words = t.split(/\s+/).filter(Boolean);
       const lead = /^\s/.test(t), trail = /\s$/.test(t);
-      words.forEach((w, i) => { const m = /^\[\[(#[0-9a-fA-F]{3,6})\]\]$/.exec(w); out += (i > 0 || lead ? ' ' : '') + (m ? '<i class="dot" style="background:' + m[1] + '"></i>' : '<span class="w">' + w + '</span>'); });
+      words.forEach((w, i) => { const m = /^\[\[(#[0-9a-fA-F]{3,6})\]\]$/.exec(w); out += (i > 0 || lead ? ' ' : '') + (m ? '<i class="dot" style="background:' + m[1] + '"></i>' : '<span class="w">' + mk(w) + '</span>'); });
       if (trail && words.length) out += ' ';
+      else if (!words.length && /\s/.test(t)) out += ' ';
     }
     return out;
   }
@@ -236,6 +257,8 @@
       else if (th.deco === 'embers') { st.borderRadius = '50%'; st.background = '#ffd27a'; }
       else if (th.deco === 'dust') { st.borderRadius = '50%'; st.background = '#fff2c9'; }
       else if (th.deco === 'cells') { const z = 18 + rnd() * 46; st.width = st.height = z + 'px'; st.borderRadius = '50%'; st.background = 'radial-gradient(circle at 50% 50%, rgba(255,255,255,.55) 0 18%, transparent 19% 58%, rgba(255,255,255,.7) 60% 72%, transparent 74%)'; st.opacity = 0.1 + rnd() * 0.2; }
+      else if (th.deco === 'sparks') { const z = 10 + rnd() * 22; st.width = st.height = z + 'px'; st.background = rnd() < 0.5 ? '#fde047' : '#7dd3fc'; st.clipPath = 'polygon(50% 0,58% 38%,100% 50%,58% 62%,50% 100%,42% 62%,0 50%,42% 38%)'; st.opacity = 0.14 + rnd() * 0.24; }
+      else if (th.deco === 'atoms') { const z = 26 + rnd() * 46; st.width = st.height = z + 'px'; st.background = 'radial-gradient(circle, rgba(255,255,255,.8) 0 12%, transparent 13%)'; st.border = '2px solid rgba(255,255,255,.55)'; st.borderRadius = '50%'; st.transform = 'scaleY(.4)'; st.opacity = 0.1 + rnd() * 0.2; }
       else if (th.deco === 'pollen') { st.borderRadius = '50%'; st.background = rnd() < 0.5 ? '#ffe066' : '#ffffff'; st.width = st.height = (5 + rnd() * 14) + 'px'; }
       const d = h('div', 'deco', '', st); bg.appendChild(d);
       BG.decos.push({ d, ax: 20 + rnd() * 50, ay: 25 + rnd() * 60, sp: 0.12 + rnd() * 0.5, ph: rnd() * 6.28, rot: (rnd() - 0.5) * 30, up: th.deco === 'embers' || th.deco === 'bubbles' || th.deco === 'pollen' });

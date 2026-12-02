@@ -1,4 +1,16 @@
 {
+"a380": {
+"f": "png/a380.png",
+"h": 480,
+"t": "s",
+"w": 900
+},
+"abg_particles": {
+"f": "png/abg_particles.png",
+"h": 420,
+"t": "s",
+"w": 940
+},
 "acid_rain": {
 "d": "seq/acid_rain",
 "ext": "jpg",
@@ -59,6 +71,33 @@
 "t": "s",
 "w": 460
 },
+"atom_model": {
+"f": "png/atom_model.png",
+"h": 560,
+"t": "s",
+"w": 560
+},
+"atom_spin": {
+"d": "seq/atom_spin",
+"ext": "png",
+"fps": 12,
+"h": 440,
+"n": 24,
+"t": "l",
+"w": 440
+},
+"balloon_wall": {
+"f": "png/balloon_wall.png",
+"h": 620,
+"t": "s",
+"w": 700
+},
+"battery_cell": {
+"f": "png/battery_cell.png",
+"h": 560,
+"t": "s",
+"w": 480
+},
 "beach_scene": {
 "f": "png/beach_scene.png",
 "h": 400,
@@ -79,6 +118,12 @@
 "h": 520,
 "t": "s",
 "w": 820
+},
+"becquerel_film": {
+"f": "png/becquerel_film.png",
+"h": 480,
+"t": "s",
+"w": 700
 },
 "bee_fly": {
 "d": "seq/bee_fly",
@@ -146,6 +191,24 @@
 "t": "s",
 "w": 640
 },
+"bricks_pressure": {
+"f": "png/bricks_pressure.png",
+"h": 460,
+"t": "s",
+"w": 860
+},
+"bulb_off": {
+"f": "png/bulb_off.png",
+"h": 560,
+"t": "s",
+"w": 420
+},
+"bulb_on": {
+"f": "png/bulb_on.png",
+"h": 560,
+"t": "s",
+"w": 420
+},
 "bull_earth": {
 "f": "png/bull_earth.png",
 "h": 520,
@@ -158,6 +221,24 @@
 "t": "s",
 "w": 440
 },
+"cable_cut": {
+"f": "png/cable_cut.png",
+"h": 480,
+"t": "s",
+"w": 820
+},
+"cables_compare": {
+"f": "png/cables_compare.png",
+"h": 420,
+"t": "s",
+"w": 760
+},
+"camel": {
+"f": "png/camel.png",
+"h": 620,
+"t": "s",
+"w": 740
+},
 "camel_idle": {
 "f": "png/camel_idle.png",
 "h": 560,
@@ -169,6 +250,18 @@
 "h": 500,
 "t": "s",
 "w": 560
+},
+"capsule_chute": {
+"f": "png/capsule_chute.png",
+"h": 780,
+"t": "s",
+"w": 600
+},
+"car_side": {
+"f": "png/car_side.png",
+"h": 440,
+"t": "s",
+"w": 820
 },
 "carpel_tube": {
 "f": "png/carpel_tube.png",
@@ -193,6 +286,12 @@
 "h": 560,
 "t": "s",
 "w": 560
+},
+"charged_sphere": {
+"f": "png/charged_sphere.png",
+"h": 640,
+"t": "s",
+"w": 520
 },
 "chest_breathe": {
 "d": "seq/chest_breathe",
@@ -344,6 +443,36 @@
 "t": "s",
 "w": 440
 },
+"crane_tower": {
+"f": "png/crane_tower.png",
+"h": 760,
+"t": "s",
+"w": 760
+},
+"crate": {
+"f": "png/crate.png",
+"h": 500,
+"t": "s",
+"w": 540
+},
+"cupboard": {
+"f": "png/cupboard.png",
+"h": 700,
+"t": "s",
+"w": 560
+},
+"decay_dice": {
+"f": "png/decay_dice.png",
+"h": 480,
+"t": "s",
+"w": 760
+},
+"deflection": {
+"f": "png/deflection.png",
+"h": 520,
+"t": "s",
+"w": 860
+},
 "delta_arc": {
 "f": "png/delta_arc.png",
 "h": 420,
@@ -373,6 +502,18 @@
 "h": 520,
 "t": "s",
 "w": 520
+},
+"digital_clock": {
+"f": "png/digital_clock.png",
+"h": 420,
+"t": "s",
+"w": 620
+},
+"dna_damage": {
+"f": "png/dna_damage.png",
+"h": 760,
+"t": "s",
+"w": 620
 },
 "doc_cheer_grin": {
 "f": "png/doc_cheer_grin.png",
@@ -445,6 +586,12 @@
 "h": 600,
 "t": "s",
 "w": 420
+},
+"door_hinge": {
+"f": "png/door_hinge.png",
+"h": 760,
+"t": "s",
+"w": 600
 },
 "double_circ": {
 "f": "png/double_circ.png",
@@ -578,6 +725,12 @@
 "t": "l",
 "w": 560
 },
+"feet_lying": {
+"f": "png/feet_lying.png",
+"h": 220,
+"t": "s",
+"w": 430
+},
 "female_sys": {
 "f": "png/female_sys.png",
 "h": 760,
@@ -653,6 +806,12 @@
 "t": "s",
 "w": 720
 },
+"frayed_cable": {
+"f": "png/frayed_cable.png",
+"h": 420,
+"t": "s",
+"w": 760
+},
 "frost_wedging": {
 "d": "seq/frost_wedging",
 "ext": "png",
@@ -661,6 +820,18 @@
 "n": 48,
 "t": "l",
 "w": 560
+},
+"fuse_glass": {
+"f": "png/fuse_glass.png",
+"h": 360,
+"t": "s",
+"w": 640
+},
+"geiger": {
+"f": "png/geiger.png",
+"h": 520,
+"t": "s",
+"w": 760
 },
 "germ_sprout": {
 "f": "png/germ_sprout.png",
@@ -673,6 +844,24 @@
 "h": 640,
 "t": "s",
 "w": 360
+},
+"glass_tilt": {
+"f": "png/glass_tilt.png",
+"h": 520,
+"t": "s",
+"w": 900
+},
+"h_isotopes": {
+"f": "png/h_isotopes.png",
+"h": 420,
+"t": "s",
+"w": 900
+},
+"hairdryer": {
+"f": "png/hairdryer.png",
+"h": 560,
+"t": "s",
+"w": 600
 },
 "hammada": {
 "f": "png/hammada.png",
@@ -706,6 +895,12 @@
 "h": 640,
 "t": "s",
 "w": 560
+},
+"heater": {
+"f": "png/heater.png",
+"h": 560,
+"t": "s",
+"w": 600
 },
 "hiv_spin": {
 "d": "seq/hiv_spin",
@@ -986,6 +1181,12 @@
 "t": "s",
 "w": 680
 },
+"kettle": {
+"f": "png/kettle.png",
+"h": 580,
+"t": "s",
+"w": 520
+},
 "kur_cheer_grin": {
 "f": "png/kur_cheer_grin.png",
 "h": 560,
@@ -1076,11 +1277,35 @@
 "t": "s",
 "w": 480
 },
+"lamina_plumb": {
+"f": "png/lamina_plumb.png",
+"h": 760,
+"t": "s",
+"w": 640
+},
 "lantern_icon": {
 "f": "png/lantern_icon.png",
 "h": 520,
 "t": "s",
 "w": 380
+},
+"ldr_3d": {
+"f": "png/ldr_3d.png",
+"h": 520,
+"t": "s",
+"w": 520
+},
+"lead_box": {
+"f": "png/lead_box.png",
+"h": 560,
+"t": "s",
+"w": 700
+},
+"lever_rock": {
+"f": "png/lever_rock.png",
+"h": 460,
+"t": "s",
+"w": 860
 },
 "library_bg": {
 "f": "png/library_bg.jpg",
@@ -1093,6 +1318,12 @@
 "h": 520,
 "t": "s",
 "w": 460
+},
+"lightning_rod": {
+"f": "png/lightning_rod.png",
+"h": 760,
+"t": "s",
+"w": 680
 },
 "limewater_pair": {
 "f": "png/limewater_pair.png",
@@ -1358,6 +1589,12 @@
 "t": "s",
 "w": 640
 },
+"meters_av": {
+"f": "png/meters_av.png",
+"h": 460,
+"t": "s",
+"w": 820
+},
 "microscope": {
 "f": "png/microscope.png",
 "h": 600,
@@ -1388,6 +1625,21 @@
 "t": "s",
 "w": 440
 },
+"nucleus_3d": {
+"f": "png/nucleus_3d.png",
+"h": 560,
+"t": "s",
+"w": 560
+},
+"nucleus_emit": {
+"d": "seq/nucleus_emit",
+"ext": "png",
+"fps": 12,
+"h": 480,
+"n": 24,
+"t": "l",
+"w": 560
+},
 "ophiolite_stack": {
 "f": "png/ophiolite_stack.png",
 "h": 560,
@@ -1399,6 +1651,12 @@
 "h": 640,
 "t": "s",
 "w": 760
+},
+"overloaded_socket": {
+"f": "png/overloaded_socket.png",
+"h": 560,
+"t": "s",
+"w": 660
 },
 "pangaea_200": {
 "f": "png/pangaea_200.png",
@@ -1432,6 +1690,18 @@
 "h": 394,
 "t": "s",
 "w": 700
+},
+"parachutist": {
+"f": "png/parachutist.png",
+"h": 760,
+"t": "s",
+"w": 560
+},
+"penetration": {
+"f": "png/penetration.png",
+"h": 520,
+"t": "s",
+"w": 940
 },
 "pills_toy": {
 "f": "png/pills_toy.png",
@@ -1472,6 +1742,12 @@
 "t": "l",
 "w": 640
 },
+"plug_fuse": {
+"f": "png/plug_fuse.png",
+"h": 600,
+"t": "s",
+"w": 560
+},
 "pollen_grains": {
 "f": "png/pollen_grains.png",
 "h": 440,
@@ -1483,6 +1759,12 @@
 "h": 440,
 "t": "s",
 "w": 520
+},
+"power_station": {
+"f": "png/power_station.png",
+"h": 520,
+"t": "s",
+"w": 900
 },
 "prof_cheer_grin": {
 "f": "png/prof_cheer_grin.png",
@@ -1682,6 +1964,18 @@
 "t": "s",
 "w": 420
 },
+"pylon_insulators": {
+"f": "png/pylon_insulators.png",
+"h": 760,
+"t": "s",
+"w": 620
+},
+"pyramid_step": {
+"f": "png/pyramid_step.png",
+"h": 520,
+"t": "s",
+"w": 860
+},
 "quake_diagram": {
 "f": "png/quake_diagram.png",
 "h": 580,
@@ -1696,6 +1990,18 @@
 "n": 24,
 "t": "l",
 "w": 700
+},
+"radon_house": {
+"f": "png/radon_house.png",
+"h": 640,
+"t": "s",
+"w": 760
+},
+"ramp_box": {
+"f": "png/ramp_box.png",
+"h": 480,
+"t": "s",
+"w": 880
 },
 "rapids": {
 "f": "png/rapids.png",
@@ -1727,6 +2033,18 @@
 "reg_plain": {
 "f": "png/reg_plain.png",
 "h": 440,
+"t": "s",
+"w": 620
+},
+"resistor_3d": {
+"f": "png/resistor_3d.png",
+"h": 360,
+"t": "s",
+"w": 640
+},
+"rheostat": {
+"f": "png/rheostat.png",
+"h": 460,
 "t": "s",
 "w": 620
 },
@@ -1822,6 +2140,24 @@
 "h": 300,
 "t": "s",
 "w": 760
+},
+"rod_cloth": {
+"f": "png/rod_cloth.png",
+"h": 520,
+"t": "s",
+"w": 700
+},
+"rod_stand": {
+"f": "png/rod_stand.png",
+"h": 620,
+"t": "s",
+"w": 760
+},
+"rollercoaster": {
+"f": "png/rollercoaster.png",
+"h": 560,
+"t": "s",
+"w": 900
 },
 "root_crack": {
 "d": "seq/root_crack",
@@ -2078,6 +2414,12 @@
 "t": "s",
 "w": 420
 },
+"seesaw": {
+"f": "png/seesaw.png",
+"h": 460,
+"t": "s",
+"w": 900
+},
 "seismic_station": {
 "f": "png/seismic_station.png",
 "h": 520,
@@ -2093,6 +2435,12 @@
 "t": "l",
 "w": 540
 },
+"sharp_tools": {
+"f": "png/sharp_tools.png",
+"h": 460,
+"t": "s",
+"w": 900
+},
 "shield_toy": {
 "f": "png/shield_toy.png",
 "h": 520,
@@ -2104,6 +2452,24 @@
 "h": 440,
 "t": "s",
 "w": 520
+},
+"shop_trolley": {
+"f": "png/shop_trolley.png",
+"h": 560,
+"t": "s",
+"w": 640
+},
+"shuttle": {
+"f": "png/shuttle.png",
+"h": 780,
+"t": "s",
+"w": 560
+},
+"smoke_detector": {
+"f": "png/smoke_detector.png",
+"h": 520,
+"t": "s",
+"w": 620
 },
 "soil_profile": {
 "f": "png/soil_profile.png",
@@ -2120,6 +2486,12 @@
 "t": "l",
 "w": 700
 },
+"spanner_nut": {
+"f": "png/spanner_nut.png",
+"h": 420,
+"t": "s",
+"w": 820
+},
 "sperm_cell": {
 "f": "png/sperm_cell.png",
 "h": 360,
@@ -2135,6 +2507,18 @@
 "t": "l",
 "w": 520
 },
+"spring_load": {
+"f": "png/spring_load.png",
+"h": 760,
+"t": "s",
+"w": 640
+},
+"stadium_nucleus": {
+"f": "png/stadium_nucleus.png",
+"h": 500,
+"t": "s",
+"w": 860
+},
 "star_birth": {
 "d": "seq/star_birth",
 "ext": "png",
@@ -2149,6 +2533,18 @@
 "h": 480,
 "t": "s",
 "w": 440
+},
+"string_lights": {
+"f": "png/string_lights.png",
+"h": 420,
+"t": "s",
+"w": 900
+},
+"submersible": {
+"f": "png/submersible.png",
+"h": 500,
+"t": "s",
+"w": 860
 },
 "syringe_toy": {
 "f": "png/syringe_toy.png",
@@ -2315,11 +2711,41 @@
 "t": "l",
 "w": 480
 },
+"thermistor_3d": {
+"f": "png/thermistor_3d.png",
+"h": 520,
+"t": "s",
+"w": 460
+},
+"thickness_gauge": {
+"f": "png/thickness_gauge.png",
+"h": 520,
+"t": "s",
+"w": 900
+},
 "throne_chair": {
 "f": "png/throne_chair.png",
 "h": 520,
 "t": "s",
 "w": 420
+},
+"tongs_source": {
+"f": "png/tongs_source.png",
+"h": 440,
+"t": "s",
+"w": 760
+},
+"trefoil_sign": {
+"f": "png/trefoil_sign.png",
+"h": 520,
+"t": "s",
+"w": 520
+},
+"trolley_pulley": {
+"f": "png/trolley_pulley.png",
+"h": 480,
+"t": "s",
+"w": 940
 },
 "turban_blue": {
 "f": "png/turban_blue.png",
@@ -2470,5 +2896,98 @@
 "h": 440,
 "t": "s",
 "w": 640
+},
+"zar_cheer_grin": {
+"f": "png/zar_cheer_grin.png",
+"h": 560,
+"t": "s",
+"w": 520
+},
+"zar_explain_open": {
+"f": "png/zar_explain_open.png",
+"h": 560,
+"t": "s",
+"w": 520
+},
+"zar_hold_smile": {
+"f": "png/zar_hold_smile.png",
+"h": 560,
+"t": "s",
+"w": 520
+},
+"zar_idle_happy": {
+"f": "png/zar_idle_happy.png",
+"h": 560,
+"t": "s",
+"w": 520
+},
+"zar_idle_smile": {
+"f": "png/zar_idle_smile.png",
+"h": 560,
+"t": "s",
+"w": 520
+},
+"zar_point_grin": {
+"f": "png/zar_point_grin.png",
+"h": 560,
+"t": "s",
+"w": 520
+},
+"zar_point_open": {
+"f": "png/zar_point_open.png",
+"h": 560,
+"t": "s",
+"w": 520
+},
+"zar_present_open": {
+"f": "png/zar_present_open.png",
+"h": 560,
+"t": "s",
+"w": 520
+},
+"zar_present_smile": {
+"f": "png/zar_present_smile.png",
+"h": 560,
+"t": "s",
+"w": 520
+},
+"zar_shrug_sad": {
+"f": "png/zar_shrug_sad.png",
+"h": 560,
+"t": "s",
+"w": 520
+},
+"zar_spin": {
+"d": "seq/zar_spin",
+"ext": "png",
+"fps": 12,
+"h": 460,
+"n": 24,
+"t": "l",
+"w": 440
+},
+"zar_surprise_oh": {
+"f": "png/zar_surprise_oh.png",
+"h": 560,
+"t": "s",
+"w": 520
+},
+"zar_think_smile": {
+"f": "png/zar_think_smile.png",
+"h": 560,
+"t": "s",
+"w": 520
+},
+"zar_wave_grin": {
+"f": "png/zar_wave_grin.png",
+"h": 560,
+"t": "s",
+"w": 520
+},
+"zar_wave_open": {
+"f": "png/zar_wave_open.png",
+"h": 560,
+"t": "s",
+"w": 520
 }
 }

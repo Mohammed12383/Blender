@@ -71,7 +71,7 @@
       box.appendChild(s); S.add(s, { kind: 'drop', at: 0.7 + i * 0.22, dur: 0.7 }); S.cue(0.7 + i * 0.22, 'thud', 0.9);
     });
     if (sp.unit) { const k = h('div', 'kick', sp.unit, { position: 'absolute', right: '70px', top: '120px', fontSize: '36px' }); S.add(k, { kind: 'slide', at: 0.3, dur: 0.5 }); S.cue(0.3, 'swish', 0.7); }
-    if (sp.sub) { const k = h('div', 'chip', sp.sub, { position: 'absolute', right: '70px', top: (215 + Math.ceil(words.length * 0.5) * fs * 1.1 + 30) + 'px', fontSize: '34px' }); S.add(k, { kind: 'pop', at: 0.7 + words.length * 0.22 + 0.2, dur: 0.5 }); S.cue(0.7 + words.length * 0.22 + 0.2, 'pop', 0.9); }
+    if (sp.sub) { const k = h('div', 'chip', sp.sub, { position: 'absolute', right: '70px', top: (215 + Math.max(box.offsetHeight, Math.ceil(words.length * 0.5) * fs * 1.1) + 30) + 'px', fontSize: '34px' }); S.add(k, { kind: 'pop', at: 0.7 + words.length * 0.22 + 0.2, dur: 0.5 }); S.cue(0.7 + words.length * 0.22 + 0.2, 'pop', 0.9); }
     actor(S, sp.hero ? Object.assign({ x: 60, y: 80, h: 560, at: 0.25, kind: 'spring' }, sp.hero) : null);
     burst(S, 330, 340, 0.9 + words.length * 0.12);
     S.cur = 0.7 + words.length * 0.22 + 2.6;
@@ -284,7 +284,7 @@
     const n = sp.chips.length; const fs = n > 18 ? 28 : n > 12 ? 32 : n > 8 ? 38 : 46;
     let t = 0.6; const cols = ['#fff', '#ffe58a', '#b9f3d4', '#bfe3ff', '#ffc9de'];
     sp.chips.forEach((c, i) => {
-      const e = h('div', 'chip', c, { fontSize: fs + 'px', background: cols[i % cols.length] });
+      const e = h('div', 'chip', c, { fontSize: fs + 'px', background: cols[i % cols.length], unicodeBidi: 'plaintext' });
       addIn(S, box, e, { kind: 'spring', at: t, dur: 0.55 }); S.cue(t, 'ding', 0.8, 0.8 + (i % 8) * 0.09);
       if (ENGINE.vo) { const d = S.voAdd(t, c); t += Math.max(0.5, d + 0.05); } else
       t += 0.5 + (wordsOf(c) > 2 ? 0.2 : 0);
@@ -497,7 +497,7 @@
     const sub = h('div', 'chip', sp.sub, { position: 'absolute', top: '88px', left: '230px', right: '56px', width: 'fit-content', margin: '0 auto', fontSize: '28px', padding: '6px 24px 10px', textAlign: 'center', background: 'var(--acc)', color: '#2a1f00' });
     sub.style.left = '230px'; sub.style.right = '56px'; sub.style.width = 'auto'; sub.style.display = 'block';
     S.add(sub, { kind: 'none', at: 0 });
-    const cols = { 1: '#ffb02e', 2: '#2ec4b6', 3: '#43d17a', 4: '#a78bfa', 0: '#ff7eb6' };
+    const cols = { 1: '#ffb02e', 2: '#2ec4b6', 3: '#43d17a', 4: '#a78bfa', 0: '#ff7eb6', 5: '#f472b6', 6: '#fbbf24', 7: '#38bdf8', 8: '#a3e635', 9: '#4ade80', 10: '#34d399', 11: '#fb923c' };
     sp.items.forEach((it, i) => {
       const col = Math.floor(i / rows), r = i % rows;
       const cell = h('div', 'card', '', { right: (56 + col * (cw + gap)) + 'px', top: (top0 + r * (chH + 10)) + 'px', width: cw + 'px', height: chH + 'px', padding: '4px 14px', display: 'flex', alignItems: 'center', gap: '12px', borderRight: '12px solid ' + (cols[it.unit] || cols[0]), borderRadius: Math.round(30 * Math.max(0.6, k)) + 'px' });

@@ -87,3 +87,9 @@ tr{will-change:transform,opacity}
 
 tr.hl td{background:rgba(255,210,63,.32)!important;transition:none}
 tr.hl td:first-child{background:rgba(255,210,63,.5)!important}
+
+.math{direction:ltr;unicode-bidi:isolate;font-family:Cairo,sans-serif;white-space:nowrap}
+.txt sup,.txt sub{font-size:.62em;line-height:0}
+.nucw{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.nuc{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.55em;line-height:1.0;vertical-align:.36em;margin-right:2px;font-style:normal}
+.nuc i{font-style:normal}
