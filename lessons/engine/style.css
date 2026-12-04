@@ -93,3 +93,16 @@ tr.hl td:first-child{background:rgba(255,210,63,.5)!important}
 .nucw{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .nuc{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.55em;line-height:1.0;vertical-align:.36em;margin-right:2px;font-style:normal}
 .nuc i{font-style:normal}
+
+/* chemistry */
+.eqrow{direction:ltr;unicode-bidi:isolate;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.22em .3em;font-family:Cairo,sans-serif;font-weight:800;color:var(--ink);line-height:1.25}
+.eqrow .co{color:var(--k2);margin-right:.04em}
+.eqrow .fm{color:var(--ink)}
+.eqrow .st{font-size:.5em;color:#7d8299;font-weight:700;margin-left:.06em;vertical-align:.1em}
+.eqrow .op{color:#8a8fa8}
+.eqrow .arr{display:inline-flex;flex-direction:column;align-items:center;margin:0 .15em;position:relative}
+.eqrow .arr .ar{color:var(--k1);font-size:1.15em;line-height:1}
+.eqrow .arr .cond{position:absolute;bottom:88%;left:50%;transform:translateX(-50%);font-size:.4em;color:var(--k1);font-weight:800;line-height:1;direction:rtl;white-space:nowrap}
+.eqrow.hascond{margin-top:.55em}
+.eqw{font-size:.62em;color:rgba(29,26,58,.75);text-align:center;margin-bottom:4px}
+.eqn-note{font-size:.6em;margin-top:6px;text-align:center}

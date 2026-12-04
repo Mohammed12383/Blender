@@ -344,6 +344,11 @@ THEME_MUSIC = {
     "pressure": dict(root=65, scale="lydian", bpm=92, chords=[(0, 4, 7), (2, 6, 9), (-1, 2, 7), (-3, 0, 4)], drums=0.5, lead="bell"),
     "nuclear": dict(root=57, scale="phrygian", bpm=94, chords=[(0, 3, 7), (1, 5, 8), (-2, 2, 5), (0, 3, 7)], drums=0.7, lead="bell"),
     "phyreview": dict(root=60, scale="major", bpm=106, chords=[(0, 4, 7), (-3, 0, 4), (-5, -1, 2), (-7, -3, 0)], drums=0.8, lead="pluck"),
+    "metals": dict(root=60, scale="lydian", bpm=98, chords=[(0, 4, 7), (2, 6, 9), (-3, 0, 4), (5, 9, 12)], drums=0.6, lead="bell"),
+    "furnace": dict(root=57, scale="minorpent", bpm=100, chords=[(0, 3, 7), (-4, 0, 3), (-2, 2, 5), (3, 7, 10)], drums=0.9, lead="pluck"),
+    "quant": dict(root=62, scale="major", bpm=104, chords=[(0, 4, 7), (-3, 0, 4), (5, 9, 12), (7, 11, 14)], drums=0.7, lead="pluck"),
+    "organic": dict(root=64, scale="pent", bpm=96, chords=[(0, 4, 7), (5, 9, 12), (-3, 0, 4), (-5, -1, 2)], drums=0.5, lead="bell"),
+    "chemreview": dict(root=60, scale="major", bpm=106, chords=[(0, 4, 7), (-3, 0, 4), (-5, -1, 2), (-7, -3, 0)], drums=0.8, lead="pluck"),
     "review": dict(root=60, scale="major", bpm=104, chords=[(0, 4, 7), (-3, 0, 4), (-5, -1, 2), (-7, -3, 0)], drums=0.8, lead="pluck"),
 }
 

@@ -20,11 +20,53 @@
 "t": "l",
 "w": 1024
 },
+"acid_tubes": {
+"f": "png/acid_tubes.png",
+"h": 560,
+"t": "s",
+"w": 720
+},
 "airway_tree": {
 "f": "png/airway_tree.png",
 "h": 820,
 "t": "s",
 "w": 760
+},
+"al_oxide": {
+"f": "png/al_oxide.png",
+"h": 460,
+"t": "s",
+"w": 800
+},
+"alkali_oil": {
+"f": "png/alkali_oil.png",
+"h": 520,
+"t": "s",
+"w": 760
+},
+"alkali_trio": {
+"f": "png/alkali_trio.png",
+"h": 420,
+"t": "s",
+"w": 900
+},
+"alkali_water": {
+"f": "png/alkali_water.png",
+"h": 500,
+"t": "s",
+"w": 820
+},
+"alloy_layers": {
+"f": "png/alloy_layers.png",
+"h": 460,
+"t": "s",
+"w": 900
+},
+"alloy_objects": {
+"f": "png/alloy_objects.png",
+"h": 460,
+"t": "s",
+"w": 900
 },
 "alluvial_fan": {
 "f": "png/alluvial_fan.png",
@@ -71,6 +113,12 @@
 "t": "s",
 "w": 460
 },
+"atom_balance": {
+"f": "png/atom_balance.png",
+"h": 560,
+"t": "s",
+"w": 820
+},
 "atom_model": {
 "f": "png/atom_model.png",
 "h": 560,
@@ -85,6 +133,12 @@
 "n": 24,
 "t": "l",
 "w": 440
+},
+"ball_stick": {
+"f": "png/ball_stick.png",
+"h": 380,
+"t": "s",
+"w": 900
 },
 "balloon_wall": {
 "f": "png/balloon_wall.png",
@@ -167,6 +221,12 @@
 "t": "l",
 "w": 560
 },
+"blast_furnace": {
+"f": "png/blast_furnace.png",
+"h": 780,
+"t": "s",
+"w": 700
+},
 "blood_smear": {
 "f": "png/blood_smear.png",
 "h": 760,
@@ -178,6 +238,12 @@
 "h": 640,
 "t": "s",
 "w": 360
+},
+"boc_converter": {
+"f": "png/boc_converter.png",
+"h": 720,
+"t": "s",
+"w": 640
 },
 "book_open_icon": {
 "f": "png/book_open_icon.png",
@@ -197,6 +263,12 @@
 "t": "s",
 "w": 860
 },
+"bromine_test": {
+"f": "png/bromine_test.png",
+"h": 620,
+"t": "s",
+"w": 560
+},
 "bulb_off": {
 "f": "png/bulb_off.png",
 "h": 560,
@@ -212,6 +284,12 @@
 "bull_earth": {
 "f": "png/bull_earth.png",
 "h": 520,
+"t": "s",
+"w": 640
+},
+"butane_3d": {
+"f": "png/butane_3d.png",
+"h": 440,
 "t": "s",
 "w": 640
 },
@@ -263,11 +341,23 @@
 "t": "s",
 "w": 820
 },
+"carbon_forms": {
+"f": "png/carbon_forms.png",
+"h": 460,
+"t": "s",
+"w": 860
+},
 "carpel_tube": {
 "f": "png/carpel_tube.png",
 "h": 900,
 "t": "s",
 "w": 700
+},
+"catalyst_uses": {
+"f": "png/catalyst_uses.png",
+"h": 460,
+"t": "s",
+"w": 860
 },
 "cave_stalactites": {
 "f": "png/cave_stalactites.png",
@@ -340,6 +430,12 @@
 "n": 24,
 "t": "l",
 "w": 900
+},
+"circuit_test": {
+"f": "png/circuit_test.png",
+"h": 460,
+"t": "s",
+"w": 820
 },
 "city_baghdad": {
 "f": "png/city_baghdad.png",
@@ -428,6 +524,12 @@
 "t": "s",
 "w": 620
 },
+"coin_scale": {
+"f": "png/coin_scale.png",
+"h": 520,
+"t": "s",
+"w": 620
+},
 "conquest_map": {
 "d": "seq/conquest_map",
 "ext": "png",
@@ -437,11 +539,29 @@
 "t": "l",
 "w": 640
 },
+"copper_uses": {
+"f": "png/copper_uses.png",
+"h": 480,
+"t": "s",
+"w": 800
+},
 "coriolis_globe": {
 "f": "png/coriolis_globe.png",
 "h": 440,
 "t": "s",
 "w": 440
+},
+"cracking_lab": {
+"f": "png/cracking_lab.png",
+"h": 480,
+"t": "s",
+"w": 880
+},
+"cracking_molecule": {
+"f": "png/cracking_molecule.png",
+"h": 420,
+"t": "s",
+"w": 900
 },
 "crane_tower": {
 "f": "png/crane_tower.png",
@@ -455,11 +575,128 @@
 "t": "s",
 "w": 540
 },
+"crucible_mg": {
+"f": "png/crucible_mg.png",
+"h": 640,
+"t": "s",
+"w": 620
+},
+"cuo_carbon": {
+"f": "png/cuo_carbon.png",
+"h": 480,
+"t": "s",
+"w": 880
+},
 "cupboard": {
 "f": "png/cupboard.png",
 "h": 700,
 "t": "s",
 "w": 560
+},
+"cuso4_conc": {
+"f": "png/cuso4_conc.png",
+"h": 440,
+"t": "s",
+"w": 860
+},
+"daw_cheer_grin": {
+"f": "png/daw_cheer_grin.png",
+"h": 600,
+"t": "s",
+"w": 520
+},
+"daw_explain_open": {
+"f": "png/daw_explain_open.png",
+"h": 600,
+"t": "s",
+"w": 520
+},
+"daw_hold_smile": {
+"f": "png/daw_hold_smile.png",
+"h": 600,
+"t": "s",
+"w": 520
+},
+"daw_idle_happy": {
+"f": "png/daw_idle_happy.png",
+"h": 600,
+"t": "s",
+"w": 520
+},
+"daw_idle_smile": {
+"f": "png/daw_idle_smile.png",
+"h": 600,
+"t": "s",
+"w": 520
+},
+"daw_point_grin": {
+"f": "png/daw_point_grin.png",
+"h": 600,
+"t": "s",
+"w": 520
+},
+"daw_point_open": {
+"f": "png/daw_point_open.png",
+"h": 600,
+"t": "s",
+"w": 520
+},
+"daw_present_open": {
+"f": "png/daw_present_open.png",
+"h": 600,
+"t": "s",
+"w": 520
+},
+"daw_present_smile": {
+"f": "png/daw_present_smile.png",
+"h": 600,
+"t": "s",
+"w": 520
+},
+"daw_shrug_sad": {
+"f": "png/daw_shrug_sad.png",
+"h": 600,
+"t": "s",
+"w": 520
+},
+"daw_spin": {
+"d": "seq/daw_spin",
+"ext": "png",
+"fps": 12,
+"h": 500,
+"n": 24,
+"t": "l",
+"w": 440
+},
+"daw_surprise_oh": {
+"f": "png/daw_surprise_oh.png",
+"h": 600,
+"t": "s",
+"w": 520
+},
+"daw_think_smile": {
+"f": "png/daw_think_smile.png",
+"h": 600,
+"t": "s",
+"w": 520
+},
+"daw_wave_grin": {
+"f": "png/daw_wave_grin.png",
+"h": 600,
+"t": "s",
+"w": 520
+},
+"daw_wave_open": {
+"f": "png/daw_wave_open.png",
+"h": 600,
+"t": "s",
+"w": 520
+},
+"decane_3d": {
+"f": "png/decane_3d.png",
+"h": 440,
+"t": "s",
+"w": 640
 },
 "decay_dice": {
 "f": "png/decay_dice.png",
@@ -502,6 +739,12 @@
 "h": 520,
 "t": "s",
 "w": 520
+},
+"dibromoethane_3d": {
+"f": "png/dibromoethane_3d.png",
+"h": 440,
+"t": "s",
+"w": 640
 },
 "digital_clock": {
 "f": "png/digital_clock.png",
@@ -698,6 +941,24 @@
 "t": "s",
 "w": 1000
 },
+"ethane_3d": {
+"f": "png/ethane_3d.png",
+"h": 440,
+"t": "s",
+"w": 640
+},
+"ethanol_3d": {
+"f": "png/ethanol_3d.png",
+"h": 440,
+"t": "s",
+"w": 640
+},
+"ethene_3d": {
+"f": "png/ethene_3d.png",
+"h": 440,
+"t": "s",
+"w": 640
+},
 "fault_normal": {
 "d": "seq/fault_normal",
 "ext": "png",
@@ -724,6 +985,12 @@
 "n": 36,
 "t": "l",
 "w": 560
+},
+"fe_s": {
+"f": "png/fe_s.png",
+"h": 420,
+"t": "s",
+"w": 900
 },
 "feet_lying": {
 "f": "png/feet_lying.png",
@@ -800,11 +1067,23 @@
 "t": "l",
 "w": 640
 },
+"fossil_fuels": {
+"f": "png/fossil_fuels.png",
+"h": 440,
+"t": "s",
+"w": 900
+},
 "fossil_layers": {
 "f": "png/fossil_layers.png",
 "h": 520,
 "t": "s",
 "w": 720
+},
+"fraction_column": {
+"f": "png/fraction_column.png",
+"h": 780,
+"t": "s",
+"w": 700
 },
 "frayed_cable": {
 "f": "png/frayed_cable.png",
@@ -826,6 +1105,24 @@
 "h": 360,
 "t": "s",
 "w": 640
+},
+"galvanised": {
+"f": "png/galvanised.png",
+"h": 500,
+"t": "s",
+"w": 820
+},
+"gas_cubes": {
+"f": "png/gas_cubes.png",
+"h": 420,
+"t": "s",
+"w": 900
+},
+"gas_syringe": {
+"f": "png/gas_syringe.png",
+"h": 460,
+"t": "s",
+"w": 880
 },
 "geiger": {
 "f": "png/geiger.png",
@@ -850,6 +1147,12 @@
 "h": 520,
 "t": "s",
 "w": 900
+},
+"gold_nugget": {
+"f": "png/gold_nugget.png",
+"h": 440,
+"t": "s",
+"w": 520
 },
 "h_isotopes": {
 "f": "png/h_isotopes.png",
@@ -902,6 +1205,18 @@
 "t": "s",
 "w": 600
 },
+"hexane_3d": {
+"f": "png/hexane_3d.png",
+"h": 440,
+"t": "s",
+"w": 640
+},
+"hexene_3d": {
+"f": "png/hexene_3d.png",
+"h": 440,
+"t": "s",
+"w": 640
+},
 "hiv_spin": {
 "d": "seq/hiv_spin",
 "ext": "png",
@@ -926,6 +1241,12 @@
 "hydra_bud": {
 "f": "png/hydra_bud.png",
 "h": 640,
+"t": "s",
+"w": 560
+},
+"hydroxide_ppt": {
+"f": "png/hydroxide_ppt.png",
+"h": 560,
 "t": "s",
 "w": 560
 },
@@ -976,6 +1297,12 @@
 "h": 440,
 "t": "s",
 "w": 620
+},
+"ion_tubes": {
+"f": "png/ion_tubes.png",
+"h": 460,
+"t": "s",
+"w": 900
 },
 "jidd_cheer_grin": {
 "f": "png/jidd_cheer_grin.png",
@@ -1277,6 +1604,12 @@
 "t": "s",
 "w": 480
 },
+"lab_distill": {
+"f": "png/lab_distill.png",
+"h": 500,
+"t": "s",
+"w": 880
+},
 "lamina_plumb": {
 "f": "png/lamina_plumb.png",
 "h": 760,
@@ -1288,6 +1621,12 @@
 "h": 520,
 "t": "s",
 "w": 380
+},
+"lattice_slide": {
+"f": "png/lattice_slide.png",
+"h": 460,
+"t": "s",
+"w": 860
 },
 "ldr_3d": {
 "f": "png/ldr_3d.png",
@@ -1345,6 +1684,12 @@
 "n": 36,
 "t": "l",
 "w": 640
+},
+"lpg_items": {
+"f": "png/lpg_items.png",
+"h": 500,
+"t": "s",
+"w": 860
 },
 "lungs_breathe": {
 "d": "seq/lungs_breathe",
@@ -1583,6 +1928,12 @@
 "t": "s",
 "w": 420
 },
+"metal_lattice": {
+"f": "png/metal_lattice.png",
+"h": 560,
+"t": "s",
+"w": 760
+},
 "metamorphic_press": {
 "f": "png/metamorphic_press.png",
 "h": 460,
@@ -1594,6 +1945,12 @@
 "h": 460,
 "t": "s",
 "w": 820
+},
+"methane_3d": {
+"f": "png/methane_3d.png",
+"h": 440,
+"t": "s",
+"w": 640
 },
 "microscope": {
 "f": "png/microscope.png",
@@ -1613,6 +1970,12 @@
 "t": "s",
 "w": 420
 },
+"mole_samples": {
+"f": "png/mole_samples.png",
+"h": 440,
+"t": "s",
+"w": 940
+},
 "mushaf_spear": {
 "f": "png/mushaf_spear.png",
 "h": 560,
@@ -1624,6 +1987,12 @@
 "h": 520,
 "t": "s",
 "w": 440
+},
+"nacl_lattice": {
+"f": "png/nacl_lattice.png",
+"h": 600,
+"t": "s",
+"w": 620
 },
 "nucleus_3d": {
 "f": "png/nucleus_3d.png",
@@ -1640,6 +2009,12 @@
 "t": "l",
 "w": 560
 },
+"oil_rig": {
+"f": "png/oil_rig.png",
+"h": 760,
+"t": "s",
+"w": 760
+},
 "ophiolite_stack": {
 "f": "png/ophiolite_stack.png",
 "h": 560,
@@ -1651,6 +2026,12 @@
 "h": 640,
 "t": "s",
 "w": 760
+},
+"ores": {
+"f": "png/ores.png",
+"h": 420,
+"t": "s",
+"w": 940
 },
 "overloaded_socket": {
 "f": "png/overloaded_socket.png",
@@ -1964,6 +2345,18 @@
 "t": "s",
 "w": 420
 },
+"propane_3d": {
+"f": "png/propane_3d.png",
+"h": 440,
+"t": "s",
+"w": 640
+},
+"propene_3d": {
+"f": "png/propene_3d.png",
+"h": 440,
+"t": "s",
+"w": 640
+},
 "pylon_insulators": {
 "f": "png/pylon_insulators.png",
 "h": 760,
@@ -2029,6 +2422,12 @@
 "n": 24,
 "t": "l",
 "w": 420
+},
+"recycling": {
+"f": "png/recycling.png",
+"h": 500,
+"t": "s",
+"w": 820
 },
 "reg_plain": {
 "f": "png/reg_plain.png",
@@ -2179,6 +2578,12 @@
 "h": 420,
 "t": "s",
 "w": 420
+},
+"rust_tubes": {
+"f": "png/rust_tubes.png",
+"h": 560,
+"t": "s",
+"w": 860
 },
 "salem_cheer_grin": {
 "f": "png/salem_cheer_grin.png",
@@ -2453,6 +2858,12 @@
 "t": "s",
 "w": 520
 },
+"ship_zinc": {
+"f": "png/ship_zinc.png",
+"h": 480,
+"t": "s",
+"w": 900
+},
 "shop_trolley": {
 "f": "png/shop_trolley.png",
 "h": 560,
@@ -2507,6 +2918,12 @@
 "t": "l",
 "w": 520
 },
+"spot_plate": {
+"f": "png/spot_plate.png",
+"h": 480,
+"t": "s",
+"w": 760
+},
 "spring_load": {
 "f": "png/spring_load.png",
 "h": 760,
@@ -2519,6 +2936,12 @@
 "t": "s",
 "w": 860
 },
+"stained_glass": {
+"f": "png/stained_glass.png",
+"h": 700,
+"t": "s",
+"w": 560
+},
 "star_birth": {
 "d": "seq/star_birth",
 "ext": "png",
@@ -2527,6 +2950,12 @@
 "n": 48,
 "t": "l",
 "w": 560
+},
+"steam_iron": {
+"f": "png/steam_iron.png",
+"h": 480,
+"t": "s",
+"w": 900
 },
 "stopwatch": {
 "f": "png/stopwatch.png",
@@ -2717,6 +3146,12 @@
 "t": "s",
 "w": 460
 },
+"thermite_rail": {
+"f": "png/thermite_rail.png",
+"h": 480,
+"t": "s",
+"w": 860
+},
 "thickness_gauge": {
 "f": "png/thickness_gauge.png",
 "h": 520,
@@ -2729,11 +3164,23 @@
 "t": "s",
 "w": 420
 },
+"titration": {
+"f": "png/titration.png",
+"h": 780,
+"t": "s",
+"w": 620
+},
 "tongs_source": {
 "f": "png/tongs_source.png",
 "h": 440,
 "t": "s",
 "w": 760
+},
+"transition_items": {
+"f": "png/transition_items.png",
+"h": 500,
+"t": "s",
+"w": 860
 },
 "trefoil_sign": {
 "f": "png/trefoil_sign.png",
@@ -2989,5 +3436,11 @@
 "h": 560,
 "t": "s",
 "w": 520
+},
+"zn_cuso4": {
+"f": "png/zn_cuso4.png",
+"h": 520,
+"t": "s",
+"w": 800
 }
 }
