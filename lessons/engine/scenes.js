@@ -9,7 +9,8 @@
   // narration for one table row: "<row label>. <col>: <cell>. ..." (or plain joined cells)
   const autoRow = (sp, r) => {
     const blank = (c) => !c || /^\s*[—–-]?\s*$/.test(ENGINE.dispText(c).replace(/[*^]/g, ''));
-    if (sp.voMode === 'join') return r.filter((c) => !blank(c)).join('، ');
+    const skip = sp.voSkip || [];
+    if (sp.voMode === 'join') return r.filter((c, j) => !skip.includes(j) && !blank(c)).join(sp.voSep || '، ');
     const parts = [r[0]];
     for (let j = 1; j < r.length; j++) if (!blank(r[j])) parts.push((sp.voCols ? sp.voCols[j] : sp.cols[j]) + ': ' + r[j]);
     return parts.join('. ');
@@ -178,7 +179,7 @@
       const ti = S.txt(sp.intro, { at: t + 0.2 }); introEl.appendChild(ti.el); S.add(introEl, { kind: 'slide', at: t, dur: 0.5 }); S.cue(t, 'swish', 0.6); t += ti.dur + 0.2; y += introEl.offsetHeight + 14;
     }
     const card = h('div', 'card', '', { right: '56px', top: y + 'px', width: w + 'px', padding: '14px 18px' });
-    const tb = h('table'); const thd = h('thead'); const tr0 = h('tr'); sp.cols.forEach((c) => tr0.appendChild(h('th', '', c))); thd.appendChild(tr0); tb.appendChild(thd);
+    const tb = h('table'); const thd = h('thead'); const tr0 = h('tr'); sp.cols.forEach((c, j) => { const th = h('th', '', c); if (sp.colW && sp.colW[j]) th.style.width = sp.colW[j]; tr0.appendChild(th); }); thd.appendChild(tr0); tb.appendChild(thd);
     const tbody = h('tbody'); tb.appendChild(tbody); card.appendChild(tb);
     S.add(card, { kind: 'pop', at: t, dur: 0.5 }); S.cue(t, 'pop', 1); t += 0.55;
     const rowTimes = [];
