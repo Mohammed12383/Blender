@@ -1,10 +1,10 @@
 """Bundle narration scripts into narration/ALL_<subject>_narration.txt (with headings) + a zip for sharing.
-python tools/narration_bundle.py [bio|phy] [zip_path]"""
+python tools/narration_bundle.py [bio|phy|chem] [zip_path]"""
 import json, os, sys, zipfile
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, f'{root}/tools')
-subj = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('bio', 'phy') else 'bio'
-args = [a for a in sys.argv[1:] if a not in ('bio', 'phy')]
+subj = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ('bio', 'phy', 'chem') else 'bio'
+args = [a for a in sys.argv[1:] if a not in ('bio', 'phy', 'chem')]
 V = __import__(subj + '_readme').V
 N = f'{root}/narration'
 parts, words, secs = [], 0, 0

@@ -285,7 +285,7 @@
     const n = sp.chips.length; const fs = n > 18 ? 28 : n > 12 ? 32 : n > 8 ? 38 : 46;
     let t = 0.6; const cols = ['#fff', '#ffe58a', '#b9f3d4', '#bfe3ff', '#ffc9de'];
     sp.chips.forEach((c, i) => {
-      const e = h('div', 'chip', c, { fontSize: fs + 'px', background: cols[i % cols.length], unicodeBidi: 'plaintext' });
+      const e = h('div', 'chip', ENGINE.dispText(c).replace(/\$([^$]+)\$/g, '<span class="math">$1</span>'), { fontSize: fs + 'px', background: cols[i % cols.length], unicodeBidi: 'plaintext' });
       addIn(S, box, e, { kind: 'spring', at: t, dur: 0.55 }); S.cue(t, 'ding', 0.8, 0.8 + (i % 8) * 0.09);
       if (ENGINE.vo) { const d = S.voAdd(t, c); t += Math.max(0.5, d + 0.05); } else
       t += 0.5 + (wordsOf(c) > 2 ? 0.2 : 0);
