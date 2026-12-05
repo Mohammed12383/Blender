@@ -118,7 +118,7 @@ def mole_samples(ctx):
     powder_pile((-1.3, 0, 0.0), 0.7, 0.3, "#6c757d")
     beaker((1.1, 0, 0.0), 0.6, 1.2, "#7fd1f0", 0.25)
     powder_pile((3.4, 0, 0.0), 0.75, 0.5, "#f8f9fa")
-    kit.camera((0, -9.0, 2.2), (0, 0, 0.4), lens=50)
+    kit.camera((0, -13.0, 2.6), (0, 0, 0.5), lens=50)
     ctx.anchor(dict(c=(-3.6, -0.7, 0.4), fe=(-1.3, -0.7, 0.3), water=(1.1, -0.7, 0.4), nacl=(3.4, -0.7, 0.4)))
     ctx.still()
 

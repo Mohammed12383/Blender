@@ -265,8 +265,8 @@
     const svg = svgEl('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` }); svg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible'; S.root.appendChild(svg);
     const INS = sp.ins || [['الكتلة (g)', '÷ M'], ['حجم الغاز (L)', '÷ 24'], ['محلول: c و V (L)', 'c × V']];
     const OUTS = sp.outs || [['الكتلة (g)', '× M'], ['حجم الغاز (L)', '× 24'], ['التركيز (mol/L)', '÷ V']];
-    const ys = [250, 420, 590], BW = 230, rx = W - 56 - BW, lx = 56;
-    const n1 = [W - 470, 420], n2 = [470, 420], RAD = 85;
+    const ys = [235, 395, 555], BW = 230, rx = W - 56 - BW, lx = 56;
+    const n1 = [W - 430, 395], n2 = [430, 395], RAD = 85;
     let t = 0.5;
     const box = (x, y, txt, col) => { const e = h('div', 'card', '', { position: 'absolute', left: x + 'px', top: (y - 42) + 'px', width: BW + 'px', height: '84px', right: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontSize: '25px', fontWeight: 800, color: col, padding: '4px 10px', lineHeight: 1.15 }); e.innerHTML = disp(txt); S.root.appendChild(e); return e; };
     const circ = (x, y, txt, col) => { const e = h('div', '', '', { position: 'absolute', left: (x - RAD) + 'px', top: (y - RAD) + 'px', width: 2 * RAD + 'px', height: 2 * RAD + 'px', borderRadius: '50%', background: col, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontSize: '30px', fontWeight: 900, lineHeight: 1.15, boxShadow: '0 8px 0 rgba(0,0,0,.22)', padding: '10px' }); e.innerHTML = txt; S.root.appendChild(e); return e; };
@@ -275,27 +275,27 @@
       const L = svgEl('line', { x1, y1, x2, y2, stroke: col, 'stroke-width': 7, 'stroke-linecap': 'round' }); g.appendChild(L);
       const a = Math.atan2(y2 - y1, x2 - x1); const hx = x2, hy = y2;
       g.appendChild(svgEl('path', { d: `M${hx},${hy} L${hx - 22 * Math.cos(a - 0.45)},${hy - 22 * Math.sin(a - 0.45)} L${hx - 22 * Math.cos(a + 0.45)},${hy - 22 * Math.sin(a + 0.45)} Z`, fill: col }));
-      const tx = svgEl('text', { x: (x1 + x2) / 2, y: (y1 + y2) / 2 - 12, 'text-anchor': 'middle', 'font-family': 'Cairo', 'font-weight': 900, 'font-size': 28, fill: col, stroke: '#fff', 'stroke-width': 6, 'paint-order': 'stroke', direction: 'ltr' }); tx.textContent = lab; g.appendChild(tx);
+      const tx = svgEl('text', { x: (x1 + x2) / 2, y: (y1 + y2) / 2 - (Math.abs(y2 - y1) < 4 ? 24 : 12), 'text-anchor': 'middle', 'font-family': 'Cairo', 'font-weight': 900, 'font-size': 28, fill: col, stroke: '#fff', 'stroke-width': 6, 'paint-order': 'stroke', direction: 'ltr' }); tx.textContent = lab; g.appendChild(tx);
       return g;
     };
-    const say = sp.say || ['من اليمين، ثلاثة مداخل حسب شكل المعطى: كتلة، أو حجم غاز، أو محلول.', 'نحوّل المعطى إلى موالت: الكتلة مقسومة على الكتلة المولية، أو الحجم مقسومًا على أربعة وعشرين، أو التركيز ضرب الحجم باللتر.',
-      'ثم نستخدم نسبة المعادلة الموزونة لإيجاد موالت المطلوب.', 'ثم نحوّل إلى الشكل المطلوب: الكتلة تساوي الموالت ضرب الكتلة المولية، والحجم يساوي الموالت ضرب أربعة وعشرين، والتركيز يساوي الموالت مقسومة على الحجم.'];
+    const say = sp.say || ['من اليمين، ثلاثة مداخل حسب شكل المعطى: كتلة، أو حجم غاز، أو محلول.', 'نحوّل المعطى إلى مولات: الكتلة مقسومة على الكتلة المولية، أو الحجم مقسومًا على أربعة وعشرين، أو التركيز ضرب الحجم باللتر.',
+      'ثم نستخدم نسبة المعادلة الموزونة لإيجاد مولات المطلوب.', 'ثم نحوّل إلى الشكل المطلوب: الكتلة تساوي المولات ضرب الكتلة المولية، والحجم يساوي المولات ضرب أربعة وعشرين، والتركيز يساوي المولات مقسومة على الحجم.'];
     INS.forEach(([txt, op], i) => { const b = box(rx, ys[i], txt, 'var(--k1)'); S.add(b, { kind: 'pop', at: t + i * 0.25, dur: 0.4 }); });
     S.cue(t, 'pop', 0.8); t += Math.max(2.2, S.voAdd(t, say[0]) + 0.2);
     INS.forEach(([txt, op], i) => { const a0 = Math.atan2(ys[i] - n1[1], rx - n1[0]); const g = arrow(rx - 8, ys[i], n1[0] + (RAD + 8) * Math.cos(a0), n1[1] + (RAD + 8) * Math.sin(a0), op, '#e85d04'); S.add(g, { kind: 'fade', at: t + i * 0.3, dur: 0.4 }); });
-    const c1 = circ(n1[0], n1[1], 'موالت<br>المعطى', 'var(--k1)'); S.add(c1, { kind: 'spring', at: t + 0.2, dur: 0.6 }); S.cue(t, 'whoosh', 0.6);
+    const c1 = circ(n1[0], n1[1], 'مولات<br>المعطى', 'var(--k1)'); S.add(c1, { kind: 'spring', at: t + 0.2, dur: 0.6 }); S.cue(t, 'whoosh', 0.6);
     t += Math.max(2.5, S.voAdd(t, say[1]) + 0.2);
     const gm = arrow(n1[0] - RAD - 10, n1[1], n2[0] + RAD + 10, n2[1], 'نسبة المعادلة', '#7b2cbf'); S.add(gm, { kind: 'fade', at: t, dur: 0.5 });
-    const c2 = circ(n2[0], n2[1], 'موالت<br>المطلوب', 'var(--k2)'); S.add(c2, { kind: 'spring', at: t + 0.4, dur: 0.6 }); S.cue(t, 'pop', 0.9);
+    const c2 = circ(n2[0], n2[1], 'مولات<br>المطلوب', 'var(--k2)'); S.add(c2, { kind: 'spring', at: t + 0.4, dur: 0.6 }); S.cue(t, 'pop', 0.9);
     t += Math.max(2.0, S.voAdd(t, say[2]) + 0.2);
     OUTS.forEach(([txt, op], i) => { const b = box(lx, ys[i], txt, 'var(--k2)'); S.add(b, { kind: 'pop', at: t + i * 0.3, dur: 0.4 }); const a0 = Math.atan2(ys[i] - n2[1], lx + BW - n2[0]); const g = arrow(n2[0] + (RAD + 8) * Math.cos(a0), n2[1] + (RAD + 8) * Math.sin(a0), lx + BW + 10, ys[i], op, '#2a9d8f'); S.add(g, { kind: 'fade', at: t + i * 0.3, dur: 0.4 }); });
     t += Math.max(3, S.voAdd(t, say[3]) + 0.3);
-    if (sp.tip) { const tip = h('div', 'chip', disp(sp.tip), { position: 'absolute', left: '50%', transform: 'translateX(-50%)', bottom: '46px', fontSize: '26px', width: 'max-content', maxWidth: '1100px' }); S.root.appendChild(tip); S.add(tip, { kind: 'fade', at: t, dur: 0.5 }); t += Math.max(1.5, S.voAdd(t, sp.tip) + 0.3); }
+    if (sp.tip) { const tip = h('div', 'chip', disp(sp.tip).replace(/\*/g, ''), { position: 'absolute', left: '50%', transform: 'translateX(-50%)', bottom: '46px', fontSize: '26px', width: 'max-content', maxWidth: '1100px' }); S.root.appendChild(tip); S.add(tip, { kind: 'fade', at: t, dur: 0.5 }); t += Math.max(1.5, S.voAdd(t, sp.tip) + 0.3); }
     S.cur = t; finish(S, 1.5);
   };
 
   // ───────────── tri: formula triangle (cover the quantity you want) ─────────────
-  // { top: 'm', l: 'n', r: 'M', names: { m: 'الكتلة', n: 'الموالت', M: 'الكتلة المولية' }, laws: ['...'] }
+  // { top: 'm', l: 'n', r: 'M', names: { m: 'الكتلة', n: 'المولات', M: 'الكتلة المولية' }, laws: ['...'] }
   SCENES.tri = (sp, S) => {
     S.hdr(sp.kicker, sp.title);
     const cx = 330, cy = 430, R = 250;

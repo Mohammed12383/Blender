@@ -67,8 +67,27 @@
   const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const NB = '(?<![A-Za-z0-9₀-₉)])', NA = '(?![A-Za-z0-9₀-₉(⁺⁻²³])';
   const byLen = (o) => Object.keys(o).sort((a, b) => b.length - a.length);
+  const VARW = { n: 'عدد مولات', m: 'كتلة', M: 'الكتلة المولية لـِ', V: 'حجم', c: 'تركيز' }, VARS = { n: 'عدد المولات', m: 'الكتلة', M: 'الكتلة المولية', V: 'الحجم', c: 'التركيز' };
+  const COUNTW = /(?:ذرة|ذرات|ذرتا|ذرتي|جزيء|جزيئات|جزيئي|جزيئا|مول|أيونات|أيوني|أيونا)\s*$/;
+  const art = (name, o, str) => (COUNTW.test(str.slice(Math.max(0, o - 12), o)) ? name.replace(/^ال/, '') : name);
+  const unwrapVar = (t) => {
+    let out = '', i = 0;
+    const re = /(?<![A-Za-z])(Mr|Ar|n|m|M|V|c)\(/g; let mm;
+    while ((mm = re.exec(t))) {
+      let d = 1, j = mm.index + mm[0].length;
+      for (; j < t.length && d; j++) { if (t[j] === '(') d++; else if (t[j] === ')') d--; }
+      if (d) continue;
+      out += t.slice(i, mm.index) + mm[1] + ' ' + t.slice(mm.index + mm[0].length, j - 1) + ' '; i = j; re.lastIndex = j;
+    }
+    return out + t.slice(i);
+  };
+  const CRANGE = (a, b) => 'من ' + a + ' إلى ' + b + (+b > 10 ? ' ذرة كربون' : ' ذرات كربون');
   const CHEM_RULES = [
-    [/(?<=[A-Za-z0-9₀-₉)\]⁺⁻²³])\((?:s|l|g|aq)\)/g, ''], [/\s*[→⟶←]\s*/g, ' يعطي '], [/\s*⇌\s*/g, ' يعطي '],
+    [/(بـ\s*)?−?CH₂−?/g, (m, b) => (b ? ' بمجموعة' : ' مجموعة') + ' سي إتش اثنين '], [/\bDNA\b/g, 'دي إن إيه'], [/\bLPG\b/g, 'إل بي جي'],
+    [/C(\d+)\s*[–-]\s*C(\d+)/g, (m, a, b) => CRANGE(a, b)], [/>\s*C(\d+)/g, 'أكثر من $1 ذرة كربون'], [/\bC(\d+)\b/g, '$1 ذرة كربون'],
+    [/(?<=[A-Za-z0-9₀-₉)\]⁺⁻²³])\((?:s|l|g|aq)\)/g, ''], [/(\+[^⟵،.؛:=$]*?)\s*⟵\s*(?![*\s]*(?:لا\s|يصدأ|\$))/g, '$1 يعطي '], [/[\s\S]*/, (t) => unwrapVar(t)],
+    [/(?<![A-Za-z0-9₀-₉])([nmMVc])\s+(?=\d*[A-Z])/g, (m, v) => VARW[v] + ' '], [/(?<![A-Za-z0-9₀-₉])([nmMVc])(?=\s*[=÷×)]|\s*$)/g, (m, v) => VARS[v]],
+    [/(\d) (?=\d{3}(?!\d))/g, '$1'], [/([\u0621-\u064A)])\s*×\s*(?=\d)/g, '$1 ضرب '], [/\s+:\s+/g, ' إلى '], [/(\d)\s*:\s*(\d)/g, '$1 إلى $2'], [/\s*[→⟶←]\s*/g, ' يعطي '], [/\s*⇌\s*/g, ' يعطي '],
     [/\s*\(\s*VII\s*\)/g, ' السباعي'], [/\s*\(\s*VI\s*\)/g, ' السداسي'], [/\s*\(\s*IV\s*\)/g, ' الرباعي'], [/\s*\(\s*V\s*\)/g, ' الخماسي'], [/\s*\(\s*III\s*\)/g, ' الثلاثي'], [/\s*\(\s*II\s*\)/g, ' الثنائي'],
     [/10([⁰¹²³⁴-⁹⁻]+)/g, (m, e) => '10 أس ' + unsub(e.replace('⁻', 'سالب ')).replace('سالب ', 'سالب ')],
     [/(\d)\s*g\/mol\b/g, '$1 جرام لكل مول'], [/g\/mol\b/g, 'جرام لكل مول'], [/(\d)\s*mol\/L\b/g, '$1 مول لكل لتر'], [/mol\/L\b/g, 'مول لكل لتر'], [/(\d)\s*g\/L\b/g, '$1 جرام لكل لتر'], [/g\/L\b/g, 'جرام لكل لتر'],
@@ -78,13 +97,13 @@
     [/(?<![(A-Za-z])\b(I|II|III|IV|VII|VIII)\b(?!\s*\))/g, (m, a) => ORD[a]],
     [/C=C/g, 'الرابطة الثنائية بين ذرتي الكربون'], [/C−C/g, 'الرابطة الأحادية بين ذرتي الكربون'], [/(?<=\b[A-Z][a-z]?)\s*>\s*(?=[A-Z][a-z]?\b)/g, ' أنشط من '], [/(?<=\b[A-Z][a-z]?)\s*<\s*(?=[A-Z][a-z]?\b)/g, ' أقل نشاطًا من '], [/\s*>\s*/g, ' أكبر من '], [/\s*<\s*/g, ' أقل من '],
     [new RegExp(NB + '(' + byLen(ION).map(esc).join('|') + ')', 'g'), (m) => ION[m]],
-    [new RegExp(NB + '(\\d*)(' + byLen(FNAME).map(esc).join('|') + ')' + NA, 'g'), (m, k, f) => (k ? k + ' ' + FNAME[f].replace(/^ال/, '') : FNAME[f])],
+    [new RegExp(NB + '(\\d*)(' + byLen(FNAME).map(esc).join('|') + ')' + NA, 'g'), (m, k, f, o, str) => (k ? k + ' ' + FNAME[f].replace(/^ال/, '') : art(FNAME[f], o, str))],
     [new RegExp('(' + Object.values(ENAME).join('|') + ')\\s*\\(?(' + Object.keys(ENAME).join('|') + ')\\)?' + NA, 'g'), '$1'],
-    [new RegExp('(?<![A-Za-z₀-₉)])(\\d*)(' + Object.keys(ENAME).join('|') + ')' + NA, 'g'), (m, k, e) => (k ? k + ' ' + ENAME[e].replace(/^ال/, '') : ENAME[e])],
-    [/(?<![A-Za-z₀-₉)°\-])(\d*)([KCHOSPFNXY])(?![A-Za-z0-9₀-₉(⁺⁻²³=−])/g, (m, k, e) => (k ? k + ' ' + EONE[e].replace(/^ال/, '') : EONE[e])],
+    [new RegExp('(?<![A-Za-z₀-₉)])(\\d*)(' + Object.keys(ENAME).join('|') + ')' + NA, 'g'), (m, k, e, o, str) => (k ? k + ' ' + ENAME[e].replace(/^ال/, '') : art(ENAME[e], o, str))],
+    [/(?<![A-Za-z₀-₉)°\-])(\d*)([KCHOSPFNXY])(?![A-Za-z0-9₀-₉(⁺⁻²³=−])/g, (m, k, e, o, str) => (k ? k + ' ' + EONE[e].replace(/^ال/, '') : art(EONE[e], o, str))],
     [new RegExp(NB + '(\\d*)((?:\\(?(?:[A-Z][a-z]?[₀-₉ₙ₊]*)+\\)?[₀-₉]*){2,}|(?:[A-Z][a-z]?[₀-₉]+)+)' + NA, 'g'), (m, k, f) => (k ? k + ' ' : '') + spell(f)],
-    [/−([A-Z])/g, '$1'], 
-    [/(?<!\S)([وب]?)((?:\S+\s){0,3}\S+)\s+\2(?![^\s،.؛:])/g, '$1$2'], [/الرابطة الرابطة/g, 'الرابطة'],
+    [/−([A-Z])/g, '$1'], [/لـِ\s*ال/g, 'لل'], [/(أيونات|أيوني|أيونا|أيون)\s+أيون\s+/g, '$1 '], [/لـِ\s*/g, 'ل'], [/([\u0621-\u064A])-(\d)/g, '$1 $2'], 
+    [/(?<!\S)([وبل]?)((?:\S+\s){0,3}\S+)\s+\2(?![^\s،.؛:؟!])/g, '$1$2'], [/(?<!\S)لل(\S+)\s+ال\1(?![^\s،.؛:؟!])/g, 'لل$1'], [/الرابطة الرابطة/g, 'الرابطة'],
   ];
   let CHEM = false;
   const sayText = (s) => {
@@ -170,7 +189,9 @@
   }
 
   // ───────────── rich text (karaoke reading guide) ─────────────
+  const UNITPAIR = /(?<![\w.])(\d{1,3}(?: \d{3})+(?:\.\d+)?|\d[\d.,]*)\s(g\/mol|mol\/L|g\/L|L\/mol|mL\/mol|cm³|mL|kg|mol|g|L)(?![\w\/³])/g;
   function rich(src) {
+    if (CHEM) src = String(src).split('$').map((seg, i) => (i % 2 ? seg : seg.replace(UNITPAIR, '$$$1 $2$$'))).join('$');
     let out = '', key = 0, red = 0;
     const toks = String(src).split(/(\*|\^|\n|\$)/);
     let firstInSeg = true, math = 0;
@@ -183,7 +204,7 @@
       if (t === '\n') { out += '<br>'; continue; }
       const words = t.split(/\s+/).filter(Boolean);
       const lead = /^\s/.test(t), trail = /\s$/.test(t);
-      words.forEach((w, i) => { const m = /^\[\[(#[0-9a-fA-F]{3,6})\]\]$/.exec(w); out += (i > 0 || lead ? ' ' : '') + (m ? '<i class="dot" style="background:' + m[1] + '"></i>' : '<span class="w">' + mk(w) + '</span>'); });
+      words.forEach((w, i) => { const m = /^\[\[(#[0-9a-fA-F]{3,6})\]\]$/.exec(w); out += (i > 0 || lead ? ' ' : '') + (m ? '<i class="dot" style="background:' + m[1] + '"></i>' : '<span class="w">' + (!math && /^(?:\([A-Z][A-Za-z₀-₉]*\)[₀-₉]|[A-Z][A-Za-z₀-₉()]*[⁰¹²³⁴-⁹]*[⁺⁻])/.test(w) ? mk(w).replace(/^(.*?)([،.؛:؟!]*)$/, '<span class="math">$1</span>$2') : mk(w)) + '</span>'); });
       if (trail && words.length) out += ' ';
       else if (!words.length && /\s/.test(t)) out += ' ';
     }
