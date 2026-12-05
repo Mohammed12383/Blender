@@ -102,7 +102,7 @@ tr.hl td:first-child{background:rgba(255,210,63,.5)!important}
 .eqrow .op{color:#8a8fa8}
 .eqrow .arr{display:inline-flex;flex-direction:column;align-items:center;margin:0 .15em;position:relative}
 .eqrow .arr .ar{color:var(--k1);font-size:1.15em;line-height:1}
-.eqrow .arr .cond{position:absolute;bottom:88%;left:50%;transform:translateX(-50%);font-size:.4em;color:var(--k1);font-weight:800;line-height:1;direction:rtl;white-space:nowrap}
+.eqrow .arr .cond{position:absolute;bottom:88%;left:50%;transform:translateX(-50%);font-size:.5em;color:var(--k1);font-weight:800;line-height:1;direction:rtl;white-space:nowrap}
 .eqrow.hascond{margin-top:.55em}
 .eqw{font-size:.62em;color:rgba(29,26,58,.75);text-align:center;margin-bottom:4px}
 .eqn-note{font-size:.6em;margin-top:6px;text-align:center}
