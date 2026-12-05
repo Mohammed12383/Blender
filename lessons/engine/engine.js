@@ -97,6 +97,7 @@
     [/\b(I|II|III|IV|V|VI|VII|VIII)\s+و\s*(I|II|III|IV|V|VI|VII|VIII)\b(?!\))/g, (m, a, b) => ORD[a] + ' و' + ORD[b]],
     [/(?<![(A-Za-z])\b(I|II|III|IV|VII|VIII)\b(?!\s*\))/g, (m, a) => ORD[a]],
     [/C=C/g, 'الرابطة الثنائية بين ذرتي الكربون'], [/C−C/g, 'الرابطة الأحادية بين ذرتي الكربون'], [/(?<=\b[A-Z][a-z]?)\s*>\s*(?=[A-Z][a-z]?\b)/g, ' أنشط من '], [/(?<=\b[A-Z][a-z]?)\s*<\s*(?=[A-Z][a-z]?\b)/g, ' أقل نشاطًا من '], [/\s*>\s*/g, ' أكبر من '], [/\s*<\s*/g, ' أقل من '],
+    [new RegExp('(?<![A-Za-z0-9₀-₉)])(\\d+)(' + byLen(ION).map(esc).join('|') + ')', 'g'), (m, k, i) => k + ' ' + ION[i].replace(/^أيون/, 'أيونات')],
     [new RegExp(NB + '(' + byLen(ION).map(esc).join('|') + ')', 'g'), (m) => ION[m]],
     [new RegExp(NB + '(\\d*)(' + byLen(FNAME).map(esc).join('|') + ')' + NA, 'g'), (m, k, f, o, str) => (k ? k + ' ' + FNAME[f].replace(/^ال/, '') : art(FNAME[f], o, str))],
     [new RegExp('(' + Object.values(ENAME).join('|') + ')\\s*\\(?(' + Object.keys(ENAME).join('|') + ')\\)?' + NA, 'g'), '$1'],
